@@ -1,0 +1,35 @@
+name: decode-videos
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: decode-videos
+  cancel-in-progress: false
+jobs:
+  decode:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decode base64 parts into binary MP4
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          for first in video/*.mp4.part00.b64; do
+            base="${first%.part00.b64}"
+            cat "$base".part*.b64 | tr -d '\n\r ' | base64 -d > "$base"
+            git rm -q "$base".part*.b64
+            git add "$base"
+          done
+          if [ -f video/checksums.sha256 ]; then sha256sum -c video/checksums.sha256; fi
+          ls -la video
+          for f in video/*.mp4; do head -c 12 "$f" | od -c | head -1; done
+      - name: Commit binary MP4s
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          if git diff --cached --quiet; then echo "nothing to commit"; else git commit -m "Decode explainer videos to binary MP4"; git push; fi
+      - name: Request GitHub Pages build
+        run: |
+          curl -s -X POST -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/${{ github.repository }}/pages/builds" || true
