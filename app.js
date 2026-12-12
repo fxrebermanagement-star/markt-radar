@@ -28,7 +28,7 @@
   apply(root.getAttribute("data-lang")||"de");
   var lb=document.getElementById("lb");
   if(lb&&lb.showModal){
-    document.querySelectorAll("[data-zoom]").forEach(function(b){b.addEventListener("click",function(){var s=b.querySelector("img");var big=lb.querySelector("img");big.src=s.currentSrc||s.src;big.alt=s.alt;lb.showModal();});});
+    document.querySelectorAll("[data-zoom]").forEach(function(b){b.addEventListener("click",function(){var s=b.querySelector("img");var big=lb.querySelector("img");if(!big){big=document.createElement("img");lb.appendChild(big);}big.src=s.currentSrc||s.src;big.alt=s.alt;lb.showModal();});});
     lb.addEventListener("click",function(){lb.close();});
   }
 })();

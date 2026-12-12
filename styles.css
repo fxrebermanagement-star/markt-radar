@@ -173,3 +173,15 @@ dialog img{max-width:96vw;max-height:92vh;border-radius:8px;cursor:zoom-out}
 .vid-dot{width:6px;height:6px;border-radius:50%;background:var(--orange)}
 .vid-meta{margin-left:auto;color:var(--muted);font:500 11.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase}
 @media (max-width:640px){.vid{padding-top:48px}.vid-meta{margin-left:0;width:100%}.vid-frame{border-radius:10px}}
+
+/* mobile section nav (<1060px) */
+.mnav{display:none}
+@media (max-width:1060px){
+  .mnav{display:block;position:sticky;top:68px;z-index:49;background:rgba(11,15,20,.86);backdrop-filter:saturate(1.3) blur(16px);-webkit-backdrop-filter:saturate(1.3) blur(16px);border-bottom:1px solid var(--line2)}
+  .mnav-in{display:flex;gap:6px;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:8px max(20px,calc((100% - 1180px)/2));scroll-padding-inline:20px}
+  .mnav-in::-webkit-scrollbar{display:none}
+  .mnav a{flex:0 0 auto;white-space:nowrap;color:var(--muted);font-size:13.5px;font-weight:450;line-height:1;padding:8px 12px;border:1px solid var(--line2);border-radius:999px}
+  .mnav a:hover,.mnav a:focus-visible{color:var(--text);text-decoration:none}
+  .mnav a:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+  html{scroll-padding-top:124px}
+}
