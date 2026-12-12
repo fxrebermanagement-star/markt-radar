@@ -1,0 +1,19 @@
+(function(){
+  var root=document.documentElement,KEY="mr-lang";
+  var titles={de:"Markt-Radar · RR25 – Kontext-Indikator für TradingView",en:"Markt-Radar · RR25 – Context indicator for TradingView"};
+  var descs={de:"Markt-Radar · RR25 zeigt Sitzungen, Marken und Tagesenergie auf TradingView. Kein Handelssystem, keine Signale, keine Orders. Entscheiden tust du selbst.",en:"Markt-Radar · RR25 shows sessions, levels and daily energy on TradingView. Not a trading system: no signals, no orders. You still decide."};
+  function apply(l){
+    root.lang=l;root.setAttribute("data-lang",l);document.title=titles[l];
+    var m=document.querySelector('meta[name="description"]');if(m)m.setAttribute("content",descs[l]);
+    document.querySelectorAll("[data-set-lang]").forEach(function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-set-lang")===l));});
+    document.querySelectorAll("img[data-img-"+l+"]").forEach(function(i){i.src=i.getAttribute("data-img-"+l);i.alt=i.getAttribute("data-alt-"+l)||"";});
+  }
+  function set(l){try{localStorage.setItem(KEY,l);}catch(e){}apply(l);}
+  document.querySelectorAll("[data-set-lang]").forEach(function(b){b.addEventListener("click",function(){set(b.getAttribute("data-set-lang"));});});
+  apply(root.getAttribute("data-lang")||"de");
+  var lb=document.getElementById("lb");
+  if(lb&&lb.showModal){
+    document.querySelectorAll("[data-zoom]").forEach(function(b){b.addEventListener("click",function(){var s=b.querySelector("img");var big=lb.querySelector("img");big.src=s.currentSrc||s.src;big.alt=s.alt;lb.showModal();});});
+    lb.addEventListener("click",function(){lb.close();});
+  }
+})();
