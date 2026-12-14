@@ -360,3 +360,19 @@ html:not([data-tv="on"]) .tv-ticker .tv-ph-slim .btn{flex:none;white-space:nowra
 @media (min-width:1061px) and (max-height:977px){.cookie{bottom:69px}}
 @media (min-width:761px) and (max-width:1060px) and (max-height:1026px){.cookie{bottom:69px}}
 @media (max-width:760px) and (max-height:926px){.cookie{bottom:61px}}
+
+/* ===== v9: Angebot dropdown with groups + mobile Angebot panel ===== */
+.nav-dd-menu{min-width:230px}
+.dd-grp{margin:6px 14px 4px;font-size:11px;font-weight:550;letter-spacing:.12em;text-transform:uppercase;color:#7f8ea3}
+.dd-grp+.dd-grp,.nav-dd-menu a+.dd-grp,.mnav-panel a+.dd-grp{margin-top:10px;padding-top:10px;border-top:1px solid var(--line2)}
+.links .nav-dd-menu a{padding:8px 14px}
+.mnav-dd{flex:0 0 auto;display:flex}
+.mnav-dd-btn{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;color:var(--muted);font-size:13.5px;font-weight:450;line-height:1;padding:8px 12px;border:1px solid var(--line2);border-radius:999px}
+.mnav-dd-btn[aria-expanded="true"]{color:var(--text);border-color:var(--teal)}
+.mnav-dd-btn:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+.mnav-dd-btn .nav-dd-car{transition:transform .15s}
+.mnav-dd-btn[aria-expanded="true"] .nav-dd-car{transform:rotate(180deg)}
+.mnav-panel{position:absolute;top:100%;left:12px;right:12px;max-width:360px;margin-top:6px;padding:6px;background:#10161d;border:1px solid var(--line);border-radius:12px;box-shadow:0 20px 50px -12px rgba(0,0,0,.75);z-index:60}
+.mnav-panel[hidden]{display:none}
+.mnav-panel a{display:block;padding:11px 14px;border-radius:8px;color:var(--text);font-size:14.5px;white-space:nowrap}
+.mnav-panel a:hover,.mnav-panel a:focus-visible{background:rgba(60,198,189,.12);color:var(--teal);text-decoration:none;outline:none}

@@ -98,3 +98,14 @@
   document.addEventListener("click",function(e){if(!dd.contains(e.target))set(false);});
   dd.addEventListener("focusout",function(e){if(!dd.contains(e.relatedTarget))set(false);});
 })();
+
+/* Mobile Angebot panel */
+(function(){
+  var btn=document.querySelector(".mnav-dd-btn"); var panel=document.getElementById("mdd-panel"); if(!btn||!panel) return;
+  function set(o){panel.hidden=!o;btn.setAttribute("aria-expanded",o?"true":"false");}
+  btn.addEventListener("click",function(e){e.stopPropagation();set(panel.hidden);});
+  panel.querySelectorAll("a").forEach(function(a){a.addEventListener("click",function(){set(false);});});
+  document.addEventListener("click",function(e){if(!panel.hidden&&!panel.contains(e.target)&&e.target!==btn)set(false);});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!panel.hidden){set(false);btn.focus();}});
+  window.addEventListener("resize",function(){if(innerWidth>1060&&!panel.hidden)set(false);});
+})();
