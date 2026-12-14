@@ -83,3 +83,18 @@
   new MutationObserver(function(){if(get()==="all"&&rendered&&rendered!==lang())mountAll();}).observe(root,{attributes:true,attributeFilter:["lang","data-lang"]});
   apply();
 })();
+
+/* Indikatoren dropdown: click/keyboard toggle (hover is CSS) */
+(function(){
+  var dd=document.querySelector(".nav-dd"); if(!dd) return;
+  var btn=dd.querySelector(".nav-dd-btn");
+  function set(o){dd.classList.toggle("open",o);btn.setAttribute("aria-expanded",o?"true":"false");}
+  btn.addEventListener("click",function(e){e.stopPropagation();set(!dd.classList.contains("open"));});
+  btn.addEventListener("keydown",function(e){if(e.key==="ArrowDown"){e.preventDefault();set(true);var a=dd.querySelector(".nav-dd-menu a");if(a)a.focus();}});
+  dd.addEventListener("keydown",function(e){if(e.key==="Escape"){set(false);dd.classList.add("dd-lock");btn.focus();}});
+  dd.addEventListener("mouseleave",function(){dd.classList.remove("dd-lock");});
+  btn.addEventListener("click",function(){dd.classList.remove("dd-lock");});
+  dd.querySelectorAll(".nav-dd-menu a").forEach(function(a){a.addEventListener("click",function(){set(false);dd.classList.add("dd-lock");a.blur();});});
+  document.addEventListener("click",function(e){if(!dd.contains(e.target))set(false);});
+  dd.addEventListener("focusout",function(e){if(!dd.contains(e.relatedTarget))set(false);});
+})();
