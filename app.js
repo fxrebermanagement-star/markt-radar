@@ -1,12 +1,13 @@
 (function(){
   var root=document.documentElement,KEY="mr-lang";
-  var titles={de:"Markt-Radar · RR25 – Kontext-Indikator für TradingView",en:"Markt-Radar · RR25 – Context indicator for TradingView"};
-  var descs={de:"Markt-Radar · RR25 zeigt Sitzungen, Marken und Tagesenergie auf TradingView. Kein Handelssystem, keine Signale, keine Orders. Entscheiden tust du selbst.",en:"Markt-Radar · RR25 shows sessions, levels and daily energy on TradingView. Not a trading system: no signals, no orders. You still decide."};
+  var titles={de:"Rolf Reber · Markt-Radar – Kontext statt Signale",en:"Rolf Reber · Markt-Radar – Context, not signals"};
+  var descs={de:"Rolf Reber · Markt-Radar: Tägliche Maps auf X, das freie TradingView-Werkzeug Session Windows und der Indikator Markt-Radar · RR25. Kontext statt Signale.",en:"Rolf Reber · Markt-Radar: daily maps on X, the free TradingView tool Session Windows and the Markt-Radar · RR25 indicator. Context, not signals."};
   function apply(l){
     root.lang=l;root.setAttribute("data-lang",l);document.title=titles[l];
     var m=document.querySelector('meta[name="description"]');if(m)m.setAttribute("content",descs[l]);
     document.querySelectorAll("[data-set-lang]").forEach(function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-set-lang")===l));});
     document.querySelectorAll("img[data-img-"+l+"]").forEach(function(i){i.src=i.getAttribute("data-img-"+l);i.alt=i.getAttribute("data-alt-"+l)||"";});
+    document.querySelectorAll("img[data-alt-"+l+"]:not([data-img-"+l+"])").forEach(function(i){i.alt=i.getAttribute("data-alt-"+l)||"";});
     setVid(l);
   }
   var vid=document.getElementById("mr-video"),vlink=document.getElementById("mr-video-link"),vswap=document.getElementById("mr-video-swap"),vlang=null;
