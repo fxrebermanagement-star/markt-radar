@@ -376,3 +376,20 @@ html:not([data-tv="on"]) .tv-ticker .tv-ph-slim .btn{flex:none;white-space:nowra
 .mnav-panel[hidden]{display:none}
 .mnav-panel a{display:block;padding:11px 14px;border-radius:8px;color:var(--text);font-size:14.5px;white-space:nowrap}
 .mnav-panel a:hover,.mnav-panel a:focus-visible{background:rgba(60,198,189,.12);color:var(--teal);text-decoration:none;outline:none}
+
+/* ===== v10: six offer cards, two rows of three ===== */
+.offer-grid .offer:nth-child(4){grid-column:span 2}
+.offer-grid .offer:nth-child(4)::before{background:#66758c}
+.offer-grid .offer:nth-child(5)::before{background:var(--teal)}
+.offer-grid .offer:nth-child(6)::before{background:var(--orange)}
+.offer-grid .offer:nth-child(2) .offer-n,.offer-grid .offer:nth-child(5) .offer-n{color:var(--orange)}
+.offer-grid .offer:nth-child(5) .offer-n{color:var(--teal)}
+.offer-grid .offer:nth-child(4) .offer-n{color:#9fb0c6}
+.offer-grid .offer:nth-child(6) .offer-n{color:var(--orange)}
+@media (max-width:1060px){
+  .offer-grid .offer:nth-child(4){grid-column:span 1}
+  .offer-grid .offer:nth-child(5){grid-column:span 1}
+}
+@media (max-width:680px){
+  .offer-grid .offer:nth-child(4),.offer-grid .offer:nth-child(5){grid-column:auto}
+}
