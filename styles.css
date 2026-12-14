@@ -463,3 +463,18 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid var
 
 html.mr-scrolled .cookie{bottom:20px}
 @media (max-width:560px){html.mr-scrolled .cookie{bottom:12px}}
+
+/* ===== v12: mobile chip bar matches desktop nav ===== */
+@media (max-width:560px){
+  .mnav-in{padding-left:8px;padding-right:8px;gap:3px;justify-content:safe center}
+  .mnav-in>a,.mnav-in .mnav-dd-btn{padding-left:5px;padding-right:5px;font-size:12.5px;min-width:44px;justify-content:center}
+  .mnav-in>a{display:inline-flex;align-items:center}
+  .mnav-in .mnav-dd-btn{gap:4px}
+}
+@media (min-width:561px) and (max-width:1060px){
+  .mnav-in{justify-content:safe center;gap:8px}
+}
+@media (max-width:1060px){
+  .mnav-in{padding-top:6px;padding-bottom:6px}
+  .mnav-in>a,.mnav-in .mnav-dd-btn{padding-top:10.5px;padding-bottom:10.5px}
+}
