@@ -293,37 +293,6 @@ button.btn{background:transparent;font-family:inherit;line-height:1.3;cursor:poi
 @media (min-width:1000px){.tv-minis{grid-template-columns:repeat(5,1fr)}}
 @media (max-width:600px){.tv-minis{grid-template-columns:repeat(2,1fr)}.tv-minis .tv-mini:last-child{grid-column:1/-1}}
 
-/* ===== v5: ticker tape under the menu, overlaying the top of the hero ===== */
-.tv-ticker{position:sticky;top:69px;z-index:48;margin-bottom:-49px;background:rgba(11,15,20,.8);backdrop-filter:saturate(1.3) blur(16px);-webkit-backdrop-filter:saturate(1.3) blur(16px);border-bottom:1px solid var(--line)}
-.tv-ticker .tv-ph-slim{min-height:49px;padding:5px 16px;box-sizing:border-box;flex-wrap:nowrap}
-.tv-ticker .tv-ph-slim span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-.tv-ticker .tv-ph-slim .btn{flex:none;white-space:nowrap}
-.tv-ticker .tv-w{height:48px}
-.hero.hero-full{padding-top:169px}
-@media (max-width:900px){
-  .tv-ticker{top:118px;margin-bottom:-45px}
-  .tv-ticker .tv-ph-slim{min-height:45px;gap:6px 10px;padding:4px 12px;font-size:12px}
-  .tv-ticker .tv-ph-slim .btn{padding:5px 10px;font-size:12px}
-  .tv-ticker .tv-w{height:44px}
-  .hero.hero-full{padding-top:141px}
-}
-@media (max-width:420px){.tv-ticker .tv-ph-slim>span{display:none}}
-
-/* ===== v6: hero photo starts below the ticker, full head with hair ===== */
-.tv-ticker{margin-bottom:0}
-.hero-bg img{object-position:50% 0%}
-@media (max-width:900px){.tv-ticker{margin-bottom:0}}
-@media (max-width:760px){.hero-bg img{object-position:50% 0%}}
-/* v6b: desktop - photo enlarged and anchored left so the head moves right; text block on the left */
-@media (min-width:901px){
-  .hero-bg img{position:absolute;max-width:none;width:112%;height:auto;right:auto;left:0;top:0;bottom:auto;object-position:0% 0%}
-  .hero.hero-full{justify-content:flex-start}
-  .hero-center{margin:0;align-items:flex-start;text-align:left;max-width:min(52%,660px)}
-  .hero-center .quote{font-size:clamp(34px,4.3vw,66px)}
-  .hero-center .who{align-items:flex-start}
-  .hero-center .signature{margin-left:0;margin-right:0}
-}
-
 /* ===== v6: Indikatoren dropdown ===== */
 .nav-dd{position:relative;display:flex;align-items:center}
 .nav-dd-btn{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-size:14px;font-weight:450;line-height:1}
@@ -339,7 +308,3 @@ button.btn{background:transparent;font-family:inherit;line-height:1.3;cursor:poi
 .nav-dd.dd-lock .nav-dd-menu,.nav-dd.dd-lock:hover .nav-dd-menu,.nav-dd.dd-lock:focus-within .nav-dd-menu{display:none}
 html{scroll-padding-top:128px}
 @media (max-width:1060px){html{scroll-padding-top:172px}}
-/* v6c: mobile - text block lower, over suit/chest, face and hair free */
-@media (max-width:760px){
-  .hero.hero-full{align-items:flex-end;padding-bottom:96px}
-}
