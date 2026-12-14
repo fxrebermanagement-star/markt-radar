@@ -109,3 +109,74 @@
   document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!panel.hidden){set(false);btn.focus();}});
   window.addEventListener("resize",function(){if(innerWidth>1060&&!panel.hidden)set(false);});
 })();
+
+/* Anfrage dialog: mailto still fires; a dialog offers copy / Gmail / Outlook as fallback */
+(function(){
+  var ADDR="rolfreber25@mail.grokbot.com";
+  var T={
+    de:{title:"Anfrage senden",hint:"Falls sich keine Mail-App öffnet, kannst du die Anfrage hier mit Gmail oder Outlook senden oder die Angaben kopieren.",addr:"Adresse",subj:"Betreff",copyA:"Adresse kopieren",copyS:"Betreff kopieren",ok:"Kopiert",mail:"Mail-App öffnen",gmail:"In Gmail öffnen",outlook:"In Outlook öffnen",close:"Schliessen"},
+    en:{title:"Send an enquiry",hint:"If no mail app opens, you can send the enquiry here with Gmail or Outlook, or copy the details.",addr:"Address",subj:"Subject",copyA:"Copy address",copyS:"Copy subject",ok:"Copied",mail:"Open mail app",gmail:"Open in Gmail",outlook:"Open in Outlook",close:"Close"}
+  };
+  var dlg=null,lastFocus=null,timer=null;
+  function lg(){return document.documentElement.getAttribute("data-lang")==="en"?"en":"de";}
+  function parse(href){
+    var m=String(href||"").match(/^mailto:([^?]*)(?:\?(.*))?$/i); var o={to:ADDR,subject:"",body:""};
+    if(!m) return o;
+    try{o.to=decodeURIComponent(m[1])||ADDR;}catch(e){}
+    (m[2]||"").split("&").forEach(function(p){var i=p.indexOf("=");if(i<0)return;var k=p.slice(0,i),v=p.slice(i+1);try{v=decodeURIComponent(v.replace(/\+/g,"%20"));}catch(e){}if(k==="subject")o.subject=v;if(k==="body")o.body=v;});
+    return o;
+  }
+  function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+  function copy(text,btn,t){
+    function done(){var st=dlg.querySelector(".mdlg-status");st.textContent=t.ok+" ✓";clearTimeout(timer);timer=setTimeout(function(){st.textContent="";},2200);}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){fallback();});}else fallback();
+    function fallback(){var ta=document.createElement("textarea");ta.value=text;ta.setAttribute("readonly","");ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done();}catch(e){}document.body.removeChild(ta);}
+  }
+  function open(href,trigger){
+    var t=T[lg()],d=parse(href),to=encodeURIComponent(d.to),su=encodeURIComponent(d.subject),bo=encodeURIComponent(d.body);
+    if(!dlg){
+      dlg=document.createElement("dialog");dlg.className="mdlg";dlg.setAttribute("aria-labelledby","mdlg-t");
+      dlg.addEventListener("click",function(e){if(e.target===dlg)dlg.close();});
+      dlg.addEventListener("close",function(){if(lastFocus&&lastFocus.focus){try{lastFocus.focus();}catch(e){}}});
+      document.body.appendChild(dlg);
+    }
+    var gm="https://mail.google.com/mail/?view=cm&fs=1&to="+to+(d.subject?"&su="+su:"")+(d.body?"&body="+bo:"");
+    var ol="https://outlook.live.com/mail/0/deeplink/compose?to="+to+(d.subject?"&subject="+su:"")+(d.body?"&body="+bo:"");
+    dlg.setAttribute("lang",lg());
+    dlg.innerHTML='<div class="mdlg-box"><button type="button" class="mdlg-x" aria-label="'+t.close+'">×</button>'+
+      '<h2 id="mdlg-t">'+t.title+'</h2><p class="mdlg-hint">'+t.hint+'</p>'+
+      '<div class="mdlg-row"><span class="mdlg-k">'+t.addr+'</span><p class="mdlg-v">'+esc(d.to)+'</p><button type="button" class="btn ghost" data-c="a">'+t.copyA+'</button></div>'+
+      (d.subject?'<div class="mdlg-row"><span class="mdlg-k">'+t.subj+'</span><p class="mdlg-v">'+esc(d.subject)+'</p><button type="button" class="btn ghost" data-c="s">'+t.copyS+'</button></div>':'')+
+      '<div class="mdlg-actions"><a class="btn primary" href="'+esc(href)+'">'+t.mail+'</a>'+
+      '<a class="btn ghost" href="'+esc(gm)+'" target="_blank" rel="noopener noreferrer">'+t.gmail+' ↗</a>'+
+      '<a class="btn ghost" href="'+esc(ol)+'" target="_blank" rel="noopener noreferrer">'+t.outlook+' ↗</a></div>'+
+      '<p class="mdlg-status" role="status" aria-live="polite"></p></div>';
+    dlg.querySelector(".mdlg-x").addEventListener("click",function(){dlg.close();});
+    dlg.querySelectorAll("[data-c]").forEach(function(b){b.addEventListener("click",function(){copy(b.getAttribute("data-c")==="a"?d.to:d.subject,b,t);});});
+    lastFocus=trigger;
+    if(typeof dlg.showModal==="function"){if(!dlg.open)dlg.showModal();}else{dlg.setAttribute("open","");}
+    var f=dlg.querySelector(".mdlg-actions .btn");if(f)f.focus();
+  }
+  document.addEventListener("keydown",function(e){
+    if(e.key!=="Tab"||!dlg||!dlg.open)return;
+    var f=[].slice.call(dlg.querySelectorAll("a[href],button:not([disabled])")).filter(function(x){return x.offsetParent!==null;});
+    if(!f.length)return;
+    var first=f[0],last=f[f.length-1],act=document.activeElement;
+    if(!dlg.contains(act)){e.preventDefault();first.focus();return;}
+    if(e.shiftKey&&act===first){e.preventDefault();last.focus();}
+    else if(!e.shiftKey&&act===last){e.preventDefault();first.focus();}
+  });
+  document.addEventListener("click",function(e){
+    var a=e.target.closest&&e.target.closest('a[href^="mailto:"]');
+    if(!a||a.closest(".mdlg"))return;
+    open(a.getAttribute("href"),a); /* no preventDefault: the mailto link still fires */
+  });
+})();
+
+/* cookie banner sits above the ticker placeholder only on the first screen; lower it once the page is scrolled */
+(function(){
+  var root=document.documentElement,t=false;
+  function f(){t=false;root.classList.toggle("mr-scrolled",(window.pageYOffset||0)>60);}
+  window.addEventListener("scroll",function(){if(!t){t=true;requestAnimationFrame(f);}},{passive:true});
+  f();
+})();

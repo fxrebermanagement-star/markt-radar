@@ -393,3 +393,73 @@ html:not([data-tv="on"]) .tv-ticker .tv-ph-slim .btn{flex:none;white-space:nowra
 @media (max-width:680px){
   .offer-grid .offer:nth-child(4),.offer-grid .offer:nth-child(5){grid-column:auto}
 }
+
+/* ===== v11: final polish ===== */
+.sec,.foot{--muted:#9ba8bb}
+.legal p,.legal.privacy ul{color:#8f9cb0}
+.legal p,.legal.privacy ul{font-size:13.5px}
+a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid var(--orange);outline-offset:3px;border-radius:4px}
+.eyebrow{font-size:12px}
+/* buttons */
+.sec .btn{min-height:44px}
+.btn{transition:background .15s,border-color .15s,color .15s,transform .15s}
+@media (prefers-reduced-motion:no-preference){.sec .btn.primary:hover{transform:translateY(-1px)}}
+.tools .links-row,.rr25 .cta{display:grid;grid-template-columns:max-content;justify-items:stretch;gap:12px}
+.tools .links-row .btn,.rr25 .cta .btn{justify-content:center}
+.center .muted{margin-inline:auto}
+/* offer cards */
+.offer-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 22px}
+.offer-top .offer-n{margin:0;flex:none}
+.offer-top .offer-lbl{margin:0;align-self:auto;font-size:12px;padding:4px 11px;white-space:nowrap}
+.offer-grid .offer h3{font-size:18px;margin-bottom:12px}
+.offer-grid .offer{transition:border-color .2s,background .2s}
+.offer-grid .offer:hover{border-color:rgba(60,198,189,.3);background:rgba(255,255,255,.026)}
+/* maps: images aligned at the bottom */
+.maps .col{display:flex;flex-direction:column}
+.maps .col .map-ex{margin-top:auto;padding-top:22px}
+.map-ex .zoom{border-radius:10px;transition:border-color .2s}
+.map-ex .zoom:hover{border-color:rgba(60,198,189,.35)}
+/* line length and small type */
+.row p{max-width:38em}
+.new-l .d{font-size:14.5px}
+.sess .d,.fact p,.steps p,.col p{font-size:15.5px}
+.faq summary{transition:color .15s}
+.faq summary:hover{color:#fff}
+/* touch targets without changing layout */
+.mnav a,.mnav-dd-btn,.lang button{position:relative}
+.mnav a::after,.mnav-dd-btn::after{content:"";position:absolute;inset:-6px -3px}
+.lang button::after{content:"";position:absolute;inset:-8px -2px}
+@media (max-width:760px){
+  .foot-row{gap:2px 4px}
+  .foot-row>span:first-child{flex:0 0 100%;margin-bottom:6px}
+  .foot-row .sep{display:none}
+  .foot-row a{display:inline-block;padding:11px 10px 11px 0;margin-right:6px}
+  .vid-direct,.vid-pill{min-height:44px;display:inline-flex;align-items:center}
+}
+
+/* ===== v11: Anfrage dialog ===== */
+.mdlg{width:min(540px,calc(100% - 28px));max-height:calc(100vh - 28px);max-height:calc(100dvh - 28px);padding:0;overflow:auto;background:#10161d;color:var(--text);border:1px solid var(--line);border-radius:16px;box-shadow:0 40px 90px -20px rgba(0,0,0,.85)}
+.mdlg::backdrop{background:rgba(4,7,10,.78);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.mdlg-box{position:relative;padding:30px 30px 28px}
+.mdlg-x{all:unset;cursor:pointer;position:absolute;right:10px;top:10px;width:44px;height:44px;display:flex;align-items:center;justify-content:center;font-size:28px;line-height:1;color:var(--muted);border-radius:10px}
+.mdlg-x:hover{color:var(--text);background:rgba(255,255,255,.05)}
+.mdlg-x:focus-visible{outline:2px solid var(--orange);outline-offset:-2px}
+.mdlg h2{font-size:22px;line-height:1.25;margin:0 44px 10px 0;letter-spacing:-.015em}
+.mdlg-hint{margin:0 0 22px;color:var(--muted);font-size:14.5px;line-height:1.6}
+.mdlg-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:14px 0;border-top:1px solid var(--line2)}
+.mdlg-k{grid-column:1/-1;font:500 11.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--orange)}
+.mdlg-v{margin:0;min-width:0;font-size:15px;line-height:1.45;color:var(--text);overflow-wrap:anywhere}
+.mdlg .btn{padding:9px 16px;min-height:44px;font-size:14px;cursor:pointer;background:transparent;font-family:inherit}
+.mdlg .btn.primary{background:var(--teal);color:#05211f}
+.mdlg .btn.primary:hover{background:#5ad4cc}
+.mdlg-actions{display:grid;gap:10px;margin-top:10px;padding-top:20px;border-top:1px solid var(--line2)}
+.mdlg-actions .btn{justify-content:center;width:100%}
+.mdlg-status{min-height:20px;margin:12px 0 0;font-size:13px;color:var(--teal)}
+@media (max-width:520px){
+  .mdlg-box{padding:26px 20px 22px}
+  .mdlg-row{grid-template-columns:1fr}
+  .mdlg-row .btn{width:100%;justify-content:center}
+}
+
+html.mr-scrolled .cookie{bottom:20px}
+@media (max-width:560px){html.mr-scrolled .cookie{bottom:12px}}
