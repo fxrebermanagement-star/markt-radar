@@ -33,3 +33,53 @@
     lb.addEventListener("click",function(){lb.close();});
   }
 })();
+
+/* TradingView widgets: loaded only after consent (localStorage "mr-consent" = "all") */
+(function(){
+  var root=document.documentElement,KEY="mr-consent",rendered=null;
+  function get(){try{return localStorage.getItem(KEY);}catch(e){return null;}}
+  function put(v){try{localStorage.setItem(KEY,v);}catch(e){}}
+  function lang(){return root.getAttribute("data-lang")==="en"?"en":"de";}
+  function loc(l){return l==="en"?"en":"de_DE";}
+  function sy(p,t){return {proName:p,title:t};}
+  function pair(s,d){return {s:s,d:d};}
+  var T={
+    ticker:{js:"ticker-tape",cfg:function(l){return {symbols:[sy("FX:EURUSD","EUR/USD"),sy("FX:USDCHF","USD/CHF"),sy("CAPITALCOM:DE40","DAX"),sy("FOREXCOM:SPXUSD","S&P 500"),sy("SIX:SMI","SMI"),sy("OANDA:XAUUSD","Gold"),sy("BITSTAMP:BTCUSD","Bitcoin")],showSymbolLogo:false,isTransparent:true,displayMode:"adaptive",colorTheme:"dark",locale:loc(l)};}},
+    calendar:{js:"events",cfg:function(l){return {colorTheme:"dark",isTransparent:true,locale:loc(l),countryFilter:"us,eu,ch,gb,de,jp",importanceFilter:"0,1",width:"100%",height:"100%"};}},
+    overview:{js:"market-overview",cfg:function(l){var de=l==="de";return {colorTheme:"dark",dateRange:"12M",showChart:true,locale:loc(l),largeChartUrl:"",isTransparent:true,showSymbolLogo:false,showFloatingTooltip:false,width:"100%",height:"100%",plotLineColorGrowing:"rgba(54, 195, 178, 1)",plotLineColorFalling:"rgba(242, 150, 54, 1)",gridLineColor:"rgba(240, 243, 250, 0)",scaleFontColor:"rgba(219, 219, 219, 1)",belowLineFillColorGrowing:"rgba(54, 195, 178, 0.12)",belowLineFillColorFalling:"rgba(242, 150, 54, 0.12)",belowLineFillColorGrowingBottom:"rgba(54, 195, 178, 0)",belowLineFillColorFallingBottom:"rgba(242, 150, 54, 0)",symbolActiveColor:"rgba(54, 195, 178, 0.12)",tabs:[
+      {title:de?"Devisen":"Forex",originalTitle:"Forex",symbols:[pair("FX:EURUSD","EUR/USD"),pair("FX:USDCHF","USD/CHF"),pair("FX:GBPUSD","GBP/USD"),pair("FX:USDJPY","USD/JPY"),pair("FX:EURCHF","EUR/CHF")]},
+      {title:de?"Indizes":"Indices",originalTitle:"Indices",symbols:[pair("FOREXCOM:SPXUSD","S&P 500"),pair("CAPITALCOM:DE40","DAX"),pair("FOREXCOM:NSXUSD","Nasdaq 100"),pair("FOREXCOM:DJI","Dow Jones"),pair("SIX:SMI","SMI")]},
+      {title:de?"Rohstoffe":"Commodities",originalTitle:"Commodities",symbols:[pair("OANDA:XAUUSD",de?"Gold":"Gold"),pair("OANDA:XAGUSD",de?"Silber":"Silver"),pair("OANDA:WTICOUSD",de?"Rohöl WTI":"Crude oil WTI"),pair("OANDA:BCOUSD",de?"Rohöl Brent":"Crude oil Brent")]},
+      {title:de?"Krypto":"Crypto",originalTitle:"Crypto",symbols:[pair("BITSTAMP:BTCUSD","Bitcoin"),pair("BITSTAMP:ETHUSD","Ethereum"),pair("BITSTAMP:XRPUSD","XRP"),pair("COINBASE:SOLUSD","Solana")]}
+    ]};}},
+    mini:{js:"mini-symbol-overview",cfg:function(l,s){return {symbol:s.getAttribute("data-sym"),width:"100%",height:"100%",locale:loc(l),dateRange:"1M",colorTheme:"dark",isTransparent:true,autosize:true,largeChartUrl:""};}}
+  };
+  function mountAll(){
+    var l=lang();
+    document.querySelectorAll("[data-tv-widget]").forEach(function(s){
+      s.innerHTML="";
+      var d=T[s.getAttribute("data-tv-widget")];if(!d)return;
+      var c=document.createElement("div");c.className="tradingview-widget-container";c.style.width="100%";c.style.height="100%";
+      var w=document.createElement("div");w.className="tradingview-widget-container__widget";w.style.width="100%";w.style.height="100%";c.appendChild(w);
+      var sc=document.createElement("script");sc.type="text/javascript";sc.async=true;
+      sc.src="https://s3.tradingview.com/external-embedding/embed-widget-"+d.js+".js";
+      sc.text=JSON.stringify(d.cfg(l,s));
+      c.appendChild(sc);s.appendChild(c);
+    });
+    rendered=l;
+  }
+  function unmountAll(){document.querySelectorAll("[data-tv-widget]").forEach(function(s){s.innerHTML="";});rendered=null;}
+  var banner=document.getElementById("cookie-banner");
+  function apply(){
+    var v=get();
+    if(v==="all"){root.setAttribute("data-tv","on");if(rendered!==lang())mountAll();}
+    else{root.removeAttribute("data-tv");if(rendered)unmountAll();}
+    if(banner)banner.hidden=(v==="all"||v==="necessary");
+  }
+  function choose(v){put(v);apply();}
+  document.querySelectorAll("[data-ck]").forEach(function(b){b.addEventListener("click",function(){choose(b.getAttribute("data-ck"));});});
+  document.querySelectorAll("[data-tv-load]").forEach(function(b){b.addEventListener("click",function(){choose("all");});});
+  document.querySelectorAll("[data-cookie-settings]").forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();if(banner){banner.hidden=false;var f=banner.querySelector("button");if(f)f.focus();}});});
+  new MutationObserver(function(){if(get()==="all"&&rendered&&rendered!==lang())mountAll();}).observe(root,{attributes:true,attributeFilter:["lang","data-lang"]});
+  apply();
+})();

@@ -255,3 +255,40 @@ h1 .rr{margin-top:.2em}
 .legal.privacy ul{margin:0 0 14px;padding-left:20px;max-width:54em;font-size:13px;line-height:1.65;color:#76839a}
 .legal.privacy li{margin:0 0 7px}
 .legal.privacy a{color:#9fb0c6;text-decoration:underline;text-underline-offset:3px}
+
+/* ===== v4: TradingView widgets (after consent) + cookie banner ===== */
+.tv-ticker{border-bottom:1px solid var(--line2);background:var(--bg2)}
+.tv-ticker .tv-w{height:48px}
+.tv-ph{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;padding:30px 20px;border:1px dashed var(--line);border-radius:var(--r);color:var(--muted);font-size:14.5px}
+.tv-ph p{margin:0;max-width:44em}
+.tv-ph-slim{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:8px 16px;padding:9px 16px;border:0;border-radius:0;font-size:13px}
+.tv-ph-slim .btn{padding:6px 12px;font-size:12.5px;min-height:0}
+html[data-tv="on"] .tv-ph{display:none}
+html:not([data-tv="on"]) .tv-body{display:none}
+.tv-w{width:100%;overflow:hidden}
+.tv-cal{margin-top:72px}
+.tv-cal .sub-h{margin-bottom:22px}
+.tv-cal .sub-h h3{margin:0}
+.tv-cal .sub-h .eyebrow{margin:0 0 10px}
+.tv-cal-w{height:560px}
+.tv-ov{height:520px;margin-bottom:24px}
+.tv-minis{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.tv-mini{height:210px}
+.tv-note{margin:16px 0 0;font-size:12.5px;color:var(--muted)}
+.tv-note a{color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+.tv-note a:hover{color:var(--teal)}
+.cookie{position:fixed;left:20px;bottom:20px;z-index:200;width:min(470px,calc(100% - 40px));background:#10161d;border:1px solid var(--line);border-radius:12px;padding:20px 22px;box-shadow:0 24px 60px -12px rgba(0,0,0,.75);font-size:14px;line-height:1.55;color:#c3cddb}
+.cookie[hidden]{display:none}
+.cookie p{margin:0 0 14px}
+.cookie .ck-t{font-weight:650;color:#fff;font-size:15px;margin:0 0 6px}
+.cookie a{color:var(--teal);text-decoration:underline;text-underline-offset:3px}
+.ck-btns{display:flex;gap:10px}
+.ck-btns .btn{flex:1;justify-content:center;text-align:center}
+.foot-row a[data-cookie-settings]{cursor:pointer}
+@media (max-width:560px){.cookie{left:12px;right:12px;bottom:12px;width:auto;padding:16px 16px}.tv-cal-w{height:480px}.tv-ov{height:480px}}
+button.btn{background:transparent;font-family:inherit;line-height:1.3;cursor:pointer;-webkit-appearance:none;appearance:none}
+.cookie .btn.ghost{border-color:rgba(255,255,255,.22)}
+.cookie .btn.ghost:hover,.tv-ph .btn.ghost:hover{background:rgba(60,198,189,.08)}
+.tv-cal-w{height:500px}
+@media (min-width:1000px){.tv-minis{grid-template-columns:repeat(5,1fr)}}
+@media (max-width:600px){.tv-minis{grid-template-columns:repeat(2,1fr)}.tv-minis .tv-mini:last-child{grid-column:1/-1}}
