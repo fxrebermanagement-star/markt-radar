@@ -394,5 +394,5 @@
   var ck=document.getElementById("cookie-banner");
   function upd(){var on=window.scrollY>600&&(!ck||ck.hidden);if(b.hidden===on)b.hidden=!on;}
   window.addEventListener("scroll",upd,{passive:true});window.addEventListener("resize",upd);upd();
-  b.addEventListener("click",function(){var r=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;window.scrollTo({top:0,behavior:r?"auto":"smooth"});var s=document.querySelector(".skip");if(s)s.focus({preventScroll:true});});
+  b.addEventListener("click",function(){var r=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;window.scrollTo({top:0,behavior:r?"auto":"smooth"});b.blur();});
 })();
