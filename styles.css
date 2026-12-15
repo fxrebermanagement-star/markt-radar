@@ -790,3 +790,5 @@ figcaption{margin-top:12px;font-size:13px;line-height:1.55;color:var(--soft);tex
 }
 @media (min-width:1061px){.mnav-fade{display:none}}
 @media (prefers-reduced-motion:reduce){.mnav.has-more .mnav-fade svg{animation:none}}
+.cot-legend{margin:0 0 40px}
+@media (max-width:860px){.cot-legend{margin-top:0;gap:14px}}
