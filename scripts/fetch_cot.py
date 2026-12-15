@@ -3,17 +3,31 @@
 # Source: CFTC Public Reporting Environment, dataset 6dca-aqww (https://publicreporting.cftc.gov)
 import json, urllib.request, urllib.parse, datetime, os, sys
 MARKETS = [
+  # FX / currencies
   ("eur","099741","Euro (EUR)","Euro (EUR)","CME"),
   ("chf","092741","Schweizer Franken (CHF)","Swiss franc (CHF)","CME"),
   ("jpy","097741","Japanischer Yen (JPY)","Japanese yen (JPY)","CME"),
   ("gbp","096742","Britisches Pfund (GBP)","British pound (GBP)","CME"),
-  ("gold","088691","Gold","Gold","COMEX"),
-  ("silver","084691","Silber","Silver","COMEX"),
-  ("wti","067651","Rohöl WTI","Crude oil WTI","NYMEX"),
+  ("dxy","098662","US-Dollar-Index (DXY)","US dollar index (DXY)","ICE"),
+  # Equity indices / volatility
   ("es","13874A","S&P 500 E-mini","S&P 500 E-mini","CME"),
   ("nq","209742","Nasdaq 100 E-mini","Nasdaq 100 E-mini","CME"),
+  ("dj","124603","Dow Jones (DJIA x $5)","Dow Jones (DJIA x $5)","CBOT"),
+  ("nky","240743","Nikkei 225 (Yen)","Nikkei 225 (yen)","CME"),
+  ("vix","1170E1","VIX-Futures","VIX futures","CFE"),
+  # Commodities
+  ("gold","088691","Gold","Gold","COMEX"),
+  ("silver","084691","Silber","Silver","COMEX"),
+  ("hg","085692","Kupfer","Copper","COMEX"),
+  ("wti","067651","Rohöl WTI","Crude oil WTI","NYMEX"),
+  ("brent","06765T","Rohöl Brent (Last Day)","Crude oil Brent (last day)","NYMEX"),
+  # Rates
   ("zn","043602","US-Staatsanleihe 10 J. (T-Note)","10-year T-note","CBOT"),
+  # Crypto
   ("btc","133741","Bitcoin (CME)","Bitcoin (CME)","CME"),
+  ("eth","146021","Ether (CME)","Ether (CME)","CME"),
+  ("xrp","176740","XRP (CME)","XRP (CME)","CME"),
+  ("doge","168LM2","Dogecoin (Perp-Style)","Dogecoin (perp-style)","Coinbase"),
 ]
 WEEKS = 27
 FIELDS = ["report_date_as_yyyy_mm_dd","cftc_contract_market_code","open_interest_all",
