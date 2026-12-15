@@ -14,7 +14,7 @@ SRC=os.path.join(ROOT,'tools','src')
 BASE='https://fxrebermanagement-star.github.io/markt-radar/'
 def rd(p): return open(os.path.join(SRC,p),encoding='utf-8').read()
 HEAD,TOP,TAIL=rd('head.html'),rd('top.html'),rd('tail.html')
-IDX_DESC='Rolf Reber · Markt-Radar: Tägliche Maps auf X, Newsletter, Strategie-Check und Portfolio-Analyse, das Free Tool Session Windows und der Indikator Markt-Radar RR25. Kontext statt Signale.'
+IDX_DESC='Rolf Reber · Markt-Radar: Tägliche Maps auf X, Newsletter, Strategie-Check und Portfolio-Analyse, Session Windows (Free Tool) und der Indikator Markt-Radar RR25. Kontext statt Signale.'
 # file, nav key, title DE, title EN, description DE, description EN, og image slug, page name (for og alt)
 PAGES=[
  ('index.html',None,'Rolf Reber · Markt-Radar – Kontext statt Signale','Rolf Reber · Markt-Radar – Context, not signals',IDX_DESC,None,'index','Startseite'),
@@ -25,7 +25,7 @@ PAGES=[
  ('rr25.html','offer','Markt-Radar · RR25 · Rolf Reber','Markt-Radar · RR25 · Rolf Reber','Markt-Radar · RR25: der Indikator für TradingView mit Sitzungsfenstern und Referenzmarken. Kontext statt Signale.','Markt-Radar · RR25: the TradingView indicator with session windows and reference levels. Context, not signals.','rr25','Markt-Radar · RR25'),
  ('maerkte.html','markets','Märkte · Rolf Reber · Markt-Radar','Markets · Rolf Reber · Markt-Radar','Kurse im Überblick: Devisen, Indizes, Rohstoffe und Krypto. Zur Orientierung, nicht als Handelsempfehlung.','Quotes at a glance: forex, indices, commodities and crypto. For orientation, not as trading advice.','maerkte','Märkte'),
  ('daten.html','data','Daten · Rolf Reber · Markt-Radar','Data · Rolf Reber · Markt-Radar','Marktdaten im Überblick: COT, Zinsen, Volatilität, Saisonalität, Korrelationen und der Benner-Zyklus aus offiziellen und frei nutzbaren Quellen.','Market data at a glance: COT, rates, volatility, seasonality, correlations and the Benner cycle from official and freely usable sources.','daten','Daten'),
- ('fragen.html','faq','Fragen · Rolf Reber · Markt-Radar','FAQ · Rolf Reber · Markt-Radar','Häufige Fragen zu Markt-Radar, kurz und sachlich beantwortet.','Frequently asked questions about Markt-Radar, answered briefly and plainly.','fragen','Fragen'),
+ ('fragen.html','faq','FAQ · Rolf Reber · Markt-Radar','FAQ · Rolf Reber · Markt-Radar','Häufige Fragen zu Markt-Radar, kurz und sachlich beantwortet.','Frequently asked questions about Markt-Radar, answered briefly and plainly.','fragen','FAQ'),
  ('kontakt.html','contact','Kontakt · Rolf Reber · Markt-Radar','Contact · Rolf Reber · Markt-Radar','Kontakt zu Rolf Reber: X, TradingView oder E-Mail.','Contact Rolf Reber: X, TradingView or email.','kontakt','Kontakt'),
  ('impressum.html',None,'Impressum · Rolf Reber · Markt-Radar','Imprint · Rolf Reber · Markt-Radar','Impressum von Rolf Reber · Markt-Radar.','Legal notice of Rolf Reber · Markt-Radar.','impressum','Impressum'),
  ('datenschutz.html',None,'Datenschutz · Rolf Reber · Markt-Radar','Privacy · Rolf Reber · Markt-Radar','Datenschutz auf der Seite von Rolf Reber · Markt-Radar.','Privacy on the Rolf Reber · Markt-Radar site.','datenschutz','Datenschutz'),
