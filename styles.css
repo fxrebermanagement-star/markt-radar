@@ -635,3 +635,10 @@ html.mr-scrolled .cookie{bottom:20px}
   .mnav-in .mnav-dd-btn{gap:2px}
   .mnav-in .mnav-dd-btn .nav-dd-car{width:8px}
 }
+
+/* ===== v18: very narrow phones (<=380px) keep the 7-item row on one line ===== */
+@media (max-width:380px){
+  .mnav-in{gap:0;padding-left:2px;padding-right:2px}
+  .mnav-in>a,.mnav-in .mnav-dd-btn{padding-left:3px;padding-right:3px;font-size:10.6px}
+  .mnav-in .mnav-dd-btn .nav-dd-car{width:7px}
+}
