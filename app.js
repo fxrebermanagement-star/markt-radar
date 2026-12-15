@@ -197,17 +197,18 @@
   }
   function render(){
     var l=lg(),f=nf(l),en=l==="en";
-    var t=en?{spec:"Speculators net",comm:"Commercials net",wk:"week",ls:"Speculators long / short",bars:"Speculators net, 26 weeks",asof:"Report date",oi:"Open interest"}
-            :{spec:"Spekulanten netto",comm:"Kommerzielle netto",wk:"Woche",ls:"Spekulanten long / short",bars:"Spekulanten netto, 26 Wochen",asof:"Stand",oi:"Open Interest"};
+    var t=en?{spec:"Large speculators",comm:"Commercials",small:"Small speculators",net:"net",wk:"week",ls:"Large speculators long / short",bars:"Large speculators net, 26 weeks",asof:"Report date",oi:"Open interest"}
+            :{spec:"Grosse Spekulanten",comm:"Kommerzielle",small:"Kleine Spekulanten",net:"netto",wk:"Woche",ls:"Grosse Spekulanten long / short",bars:"Grosse Spekulanten netto, 26 Wochen",asof:"Stand",oi:"Open Interest"};
     var html='<p class="cot-asof">'+t.asof+': <b>'+dt(data.report_date,l)+'</b></p>';
     data.markets.forEach(function(m){
       var h=m.h,a=h[h.length-1],b=h[h.length-2];
       var sn=a[2]-a[3],cn=a[4]-a[5],sd=sn-(b[2]-b[3]),cd=cn-(b[4]-b[5]);
+      var hasNr=a.length>8&&b.length>8,nn=hasNr?a[7]-a[8]:0,nd=hasNr?nn-(b[7]-b[8]):0;
+      function row(lbl,v,dv){return '<div><dt>'+lbl+' <i>'+t.net+'</i></dt><dd><b class="'+(v>=0?"p":"n")+'">'+sg(v,f)+'</b><small>'+t.wk+' '+sg(dv,f)+'</small></dd></div>';}
       var lp=a[2]+a[3]?Math.round(a[2]/(a[2]+a[3])*100):0;
       var nets=h.slice(-26).map(function(r){return r[2]-r[3];});
       html+='<article class="cot-card"><header><h3>'+esc(en?m.en:m.de)+'</h3><span>'+esc(m.ex)+(a[0]!==data.report_date?' · '+dt(a[0],l):'')+'</span></header>'+
-        '<dl><div><dt>'+t.spec+'</dt><dd><b class="'+(sn>=0?"p":"n")+'">'+sg(sn,f)+'</b><small>'+t.wk+' '+sg(sd,f)+'</small></dd></div>'+
-        '<div><dt>'+t.comm+'</dt><dd><b class="'+(cn>=0?"p":"n")+'">'+sg(cn,f)+'</b><small>'+t.wk+' '+sg(cd,f)+'</small></dd></div></dl>'+
+        '<dl>'+row(t.spec,sn,sd)+row(t.comm,cn,cd)+(hasNr?row(t.small,nn,nd):'')+'</dl>'+
         '<div class="cot-ls"><div class="cot-ls-bar" role="img" aria-label="'+t.ls+': '+lp+' % / '+(100-lp)+' %"><i style="width:'+lp+'%"></i></div><p>'+t.ls+' <span>'+lp+' % / '+(100-lp)+' %</span></p></div>'+
         spark(nets)+'<p class="cot-cap">'+t.bars+' · '+t.oi+' '+f.format(a[1])+'</p></article>';
     });

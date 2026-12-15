@@ -18,7 +18,8 @@ MARKETS = [
 WEEKS = 27
 FIELDS = ["report_date_as_yyyy_mm_dd","cftc_contract_market_code","open_interest_all",
           "noncomm_positions_long_all","noncomm_positions_short_all",
-          "comm_positions_long_all","comm_positions_short_all"]
+          "comm_positions_long_all","comm_positions_short_all",
+          "noncomm_postions_spread_all","nonrept_positions_long_all","nonrept_positions_short_all"]
 def main(out):
     since = (datetime.date.today() - datetime.timedelta(weeks=WEEKS+3)).isoformat()
     codes = ",".join("'%s'" % m[1] for m in MARKETS)
@@ -42,7 +43,7 @@ def main(out):
         res.append({"key": key, "code": code, "de": de, "en": en, "ex": ex, "h": h})
     latest = max(m["h"][-1][0] for m in res)
     data = {"source": "CFTC Commitments of Traders, Legacy Report, Futures only (dataset 6dca-aqww)",
-            "fields": ["date","open_interest","noncomm_long","noncomm_short","comm_long","comm_short"],
+            "fields": ["date","open_interest","noncomm_long","noncomm_short","comm_long","comm_short","noncomm_spread","nonrept_long","nonrept_short"],
             "report_date": latest,
             "fetched": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
             "markets": res}
