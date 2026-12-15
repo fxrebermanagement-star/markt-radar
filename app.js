@@ -180,3 +180,40 @@
   window.addEventListener("scroll",function(){if(!t){t=true;requestAnimationFrame(f);}},{passive:true});
   f();
 })();
+
+/* COT: weekly CFTC Commitments of Traders, served from data/cot.json (updated by a GitHub Action, no third-party request) */
+(function(){
+  var grid=document.getElementById("cot-grid");if(!grid)return;
+  var root=document.documentElement,data=null,shown=null;
+  function lg(){return root.getAttribute("data-lang")==="en"?"en":"de";}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+  function nf(l){return new Intl.NumberFormat(l==="en"?"en-US":"de-CH");}
+  function sg(n,f){return (n>0?"+":n<0?"\u2212":"\u00b1")+f.format(Math.abs(n));}
+  function dt(s,l){var p=s.split("-");var d=new Date(Date.UTC(+p[0],+p[1]-1,+p[2]));return d.toLocaleDateString(l==="en"?"en-GB":"de-CH",{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"});}
+  function spark(nets){
+    var W=260,H=46,n=nets.length,max=Math.max.apply(null,nets.map(Math.abs))||1,bw=W/n,mid=H/2,o="";
+    nets.forEach(function(v,i){var h=Math.max(1,Math.abs(v)/max*(mid-2));var y=v>=0?mid-h:mid;o+='<rect x="'+(i*bw+1).toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+Math.max(1,bw-2).toFixed(1)+'" height="'+h.toFixed(1)+'" class="'+(v>=0?"p":"n")+(i===n-1?" last":"")+'"/>';});
+    return '<svg class="cot-spark" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" aria-hidden="true"><line x1="0" x2="'+W+'" y1="'+mid+'" y2="'+mid+'"/>'+o+'</svg>';
+  }
+  function render(){
+    var l=lg(),f=nf(l),en=l==="en";
+    var t=en?{spec:"Speculators net",comm:"Commercials net",wk:"week",ls:"Speculators long / short",bars:"Speculators net, 26 weeks",asof:"Report date",oi:"Open interest"}
+            :{spec:"Spekulanten netto",comm:"Kommerzielle netto",wk:"Woche",ls:"Spekulanten long / short",bars:"Spekulanten netto, 26 Wochen",asof:"Stand",oi:"Open Interest"};
+    var html='<p class="cot-asof">'+t.asof+': <b>'+dt(data.report_date,l)+'</b></p>';
+    data.markets.forEach(function(m){
+      var h=m.h,a=h[h.length-1],b=h[h.length-2];
+      var sn=a[2]-a[3],cn=a[4]-a[5],sd=sn-(b[2]-b[3]),cd=cn-(b[4]-b[5]);
+      var lp=a[2]+a[3]?Math.round(a[2]/(a[2]+a[3])*100):0;
+      var nets=h.slice(-26).map(function(r){return r[2]-r[3];});
+      html+='<article class="cot-card"><header><h3>'+esc(en?m.en:m.de)+'</h3><span>'+esc(m.ex)+(a[0]!==data.report_date?' · '+dt(a[0],l):'')+'</span></header>'+
+        '<dl><div><dt>'+t.spec+'</dt><dd><b class="'+(sn>=0?"p":"n")+'">'+sg(sn,f)+'</b><small>'+t.wk+' '+sg(sd,f)+'</small></dd></div>'+
+        '<div><dt>'+t.comm+'</dt><dd><b class="'+(cn>=0?"p":"n")+'">'+sg(cn,f)+'</b><small>'+t.wk+' '+sg(cd,f)+'</small></dd></div></dl>'+
+        '<div class="cot-ls"><div class="cot-ls-bar" role="img" aria-label="'+t.ls+': '+lp+' % / '+(100-lp)+' %"><i style="width:'+lp+'%"></i></div><p>'+t.ls+' <span>'+lp+' % / '+(100-lp)+' %</span></p></div>'+
+        spark(nets)+'<p class="cot-cap">'+t.bars+' · '+t.oi+' '+f.format(a[1])+'</p></article>';
+    });
+    grid.innerHTML=html;shown=l;
+  }
+  function fail(){grid.innerHTML=lg()==="en"?'<p class="cot-wait muted">COT data could not be loaded. The current report is available directly from the <a href="https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm" target="_blank" rel="noopener">CFTC</a>.</p>':'<p class="cot-wait muted">Die COT-Daten konnten nicht geladen werden. Den aktuellen Bericht gibt es direkt bei der <a href="https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm" target="_blank" rel="noopener">CFTC</a>.</p>';shown=null;}
+  fetch("data/cot.json",{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){if(!d||!d.markets||!d.markets.length)throw 0;data=d;render();}).catch(fail);
+  new MutationObserver(function(){if(data&&shown!==lg())render();}).observe(root,{attributes:true,attributeFilter:["data-lang"]});
+})();

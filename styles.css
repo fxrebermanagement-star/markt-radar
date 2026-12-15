@@ -478,3 +478,47 @@ html.mr-scrolled .cookie{bottom:20px}
   .mnav-in{padding-top:6px;padding-bottom:6px}
   .mnav-in>a,.mnav-in .mnav-dd-btn{padding-top:10.5px;padding-bottom:10.5px}
 }
+
+/* ===== v14: mobile ticker scrolls like desktop (regular mode, never clipped) ===== */
+.tv-ticker .tv-w{height:46px;overflow:hidden}
+.tv-ticker .tradingview-widget-container,.tv-ticker .tradingview-widget-container iframe{display:block}
+
+/* ===== v14: COT section ===== */
+.sec.cot{border-bottom:1px solid var(--line2)}
+.cot-legend{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 32px;margin:-24px 0 40px;max-width:980px}
+.cot-legend p{margin:0;font-size:14px;line-height:1.6;color:var(--muted)}
+.cot-legend b{display:block;margin-bottom:4px;font:500 11px/1.4 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--text)}
+.cot-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.cot-asof{grid-column:1/-1;margin:0 0 4px;font:500 12px/1.4 var(--mono);letter-spacing:.08em;color:var(--muted)}
+.cot-asof b{color:var(--text);font-weight:500}
+.cot-wait{grid-column:1/-1;margin:0;padding:26px 0}
+.cot-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px 18px 14px;min-width:0}
+.cot-card header{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:14px}
+.cot-card h3{margin:0;font-size:16px;font-weight:600;line-height:1.3}
+.cot-card header span{flex:none;font:500 10.5px/1 var(--mono);letter-spacing:.12em;color:var(--muted)}
+.cot-card dl{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 14px}
+.cot-card dl div{min-width:0}
+.cot-card dt{font-size:11.5px;color:var(--muted);line-height:1.3;margin-bottom:4px}
+.cot-card dd{margin:0}
+.cot-card dd b{display:block;font:600 17px/1.25 var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.cot-card dd small{display:block;font:400 11.5px/1.4 var(--mono);color:var(--muted);white-space:nowrap}
+.cot-card .p{color:var(--teal)}.cot-card .n{color:var(--orange)}
+.cot-ls{margin-bottom:12px}
+.cot-ls-bar{height:6px;border-radius:3px;background:rgba(240,165,63,.55);overflow:hidden}
+.cot-ls-bar i{display:block;height:100%;background:var(--teal)}
+.cot-ls p{display:flex;justify-content:space-between;margin:6px 0 0;font-size:11.5px;color:var(--muted)}
+.cot-ls p span{font-family:var(--mono);color:var(--text)}
+.cot-spark{display:block;width:100%;height:46px}
+.cot-spark line{stroke:rgba(255,255,255,.14);stroke-width:1}
+.cot-spark rect.p{fill:rgba(60,198,189,.55)}.cot-spark rect.n{fill:rgba(240,165,63,.55)}
+.cot-spark rect.p.last{fill:var(--teal)}.cot-spark rect.n.last{fill:var(--orange)}
+.cot-cap{margin:6px 0 0;font-size:11px;color:#76839a}
+.cot-note{margin-top:22px}
+@media (max-width:860px){.cot-legend{grid-template-columns:1fr;margin-top:-16px;gap:12px}}
+
+/* ===== v14: phone chip bar with COT (7 items) fits at ~390-440px ===== */
+@media (max-width:460px){
+  .mnav-in{gap:2px;padding-left:4px;padding-right:4px}
+  .mnav-in>a,.mnav-in .mnav-dd-btn{padding-left:4px;padding-right:4px;font-size:11.8px;min-width:0}
+  .mnav-in .mnav-dd-btn{gap:3px}
+}
