@@ -2,6 +2,8 @@
   var root=document.documentElement,KEY="mr-lang";
   var titles={de:"Rolf Reber · Markt-Radar – Kontext statt Signale",en:"Rolf Reber · Markt-Radar – Context, not signals"};
   var descs={de:"Rolf Reber · Markt-Radar: Tägliche Maps auf X, das freie TradingView-Werkzeug Session Windows und der Indikator Markt-Radar · RR25. Kontext statt Signale.",en:"Rolf Reber · Markt-Radar: daily maps on X, the free TradingView tool Session Windows and the Markt-Radar · RR25 indicator. Context, not signals."};
+  var pt=root.getAttribute("data-title-de");if(pt)titles={de:pt,en:root.getAttribute("data-title-en")||pt};
+  var pd=root.getAttribute("data-desc-de");if(pd)descs={de:pd,en:root.getAttribute("data-desc-en")||pd};
   function apply(l){
     root.lang=l;root.setAttribute("data-lang",l);document.title=titles[l];
     var m=document.querySelector('meta[name="description"]');if(m)m.setAttribute("content",descs[l]);
