@@ -396,3 +396,14 @@
   window.addEventListener("scroll",upd,{passive:true});window.addEventListener("resize",upd);upd();
   b.addEventListener("click",function(){var r=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;window.scrollTo({top:0,behavior:r?"auto":"smooth"});b.blur();});
 })();
+
+/* Mobile Leiste: Wisch-Hinweis (Verlauf + Pfeil) nur solange rechts noch Einträge verborgen sind */
+(function(){
+  var n=document.querySelector(".mnav"),s=n&&n.querySelector(".mnav-in");if(!s)return;
+  function upd(){n.classList.toggle("has-more",s.scrollWidth-s.clientWidth-s.scrollLeft>6);}
+  s.addEventListener("scroll",upd,{passive:true});window.addEventListener("resize",upd);
+  var c=s.querySelector('[aria-current="page"],.is-current');
+  if(c&&s.scrollWidth>s.clientWidth){s.scrollLeft=Math.max(0,c.offsetLeft-(s.clientWidth-c.offsetWidth)/2);}
+  upd();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(upd);
+})();
+

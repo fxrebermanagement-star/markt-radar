@@ -29,7 +29,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/favicon-192.png">
 <link rel="preload" href="assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=9a532eb15f">
+<link rel="stylesheet" href="styles.css?v=71b6b9a4b2">
 <script>
 (function(){try{var s=localStorage.getItem("mr-lang");var l=s||((navigator.language||"de").toLowerCase().indexOf("de")===0?"de":"en");if(l!=="de"&&l!=="en")l="de";var d=document.documentElement;d.lang=l;d.setAttribute("data-lang",l);}catch(e){}})();
 </script>
@@ -93,6 +93,7 @@
     <a href="fragen.html"><span lang="de" data-l="de">FAQ</span><span lang="en" data-l="en">FAQ</span></a>
     <a href="kontakt.html"><span lang="de" data-l="de">Kontakt</span><span lang="en" data-l="en">Contact</span></a>
   </div>
+  <span class="mnav-fade" aria-hidden="true"><svg viewBox="0 0 8 14" width="8" height="14"><path d="M1.5 1.5L6.5 7l-5 5.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
   <div class="mnav-panel" id="mdd-panel" hidden>
           <p class="dd-grp">Services</p>
           <a href="angebot.html#newsletter-taeglich"><span lang="de" data-l="de">Newsletter täglich</span><span lang="en" data-l="en">Daily newsletter</span></a>
@@ -113,10 +114,10 @@
   </div>
 </nav>
 <main id="main">
-<section class="sec alt" id="maerkte">
+<header class="ph"><div class="wrap"><p class="eyebrow" lang="de" data-l="de">Märkte live</p><p class="eyebrow" lang="en" data-l="en">Markets live</p><h1 lang="de" data-l="de">Kurse im Überblick</h1><h1 lang="en" data-l="en">Quotes at a glance</h1>
+    <p class="ph-lead" lang="de" data-l="de">Devisen, Indizes, Rohstoffe und Krypto auf einen Blick. Zur Orientierung, nicht als Handelsempfehlung.</p><p class="ph-lead" lang="en" data-l="en">Forex, indices, commodities and crypto at a glance. For orientation, not a trading recommendation.</p></div></header>
+<section class="sec" id="maerkte">
   <div class="wrap">
-    <header class="sec-h"><p class="eyebrow" lang="de" data-l="de">Märkte live</p><p class="eyebrow" lang="en" data-l="en">Markets live</p><h2 lang="de" data-l="de">Kurse im Überblick</h2><h2 lang="en" data-l="en">Quotes at a glance</h2>
-    <p class="muted" lang="de" data-l="de">Devisen, Indizes, Rohstoffe und Krypto auf einen Blick. Zur Orientierung, nicht als Handelsempfehlung.</p><p class="muted" lang="en" data-l="en">Forex, indices, commodities and crypto at a glance. For orientation, not a trading recommendation.</p></header>
     <div class="tv-group" data-tv-group>
       <div class="tv-ph"><p><span lang="de" data-l="de">Hier erscheinen Kurse und Termine von TradingView. Sie werden erst nach deiner Zustimmung geladen.</span><span lang="en" data-l="en">Quotes and events from TradingView appear here. They load only after your consent.</span></p><button type="button" class="btn ghost" data-tv-load><span lang="de" data-l="de">TradingView-Kurse laden</span><span lang="en" data-l="en">Load TradingView quotes</span></button></div>
       <div class="tv-body">
@@ -137,21 +138,47 @@
 
 <footer class="foot">
   <div class="wrap">
-    <p class="risk"><span lang="de" data-l="de">Handeln an der Börse bringt Verlustrisiko mit sich; Markt-Radar ersetzt weder deine Beurteilung noch dein Risikomanagement.</span><span lang="en" data-l="en">Trading involves risk of loss; Markt-Radar does not replace your own judgment or your risk management.</span></p>
-    <div class="foot-row">
-      <span>© 2026 Rolf Reber · Markt-Radar</span>
-      <span class="sep">·</span>
-      <a href="impressum.html"><span lang="de" data-l="de">Impressum</span><span lang="en" data-l="en">Imprint</span></a>
-      <span class="sep">·</span>
-      <a href="datenschutz.html"><span lang="de" data-l="de">Datenschutz</span><span lang="en" data-l="en">Privacy</span></a>
-      <span class="sep">·</span>
-      <a href="#" data-cookie-settings><span lang="de" data-l="de">Cookie-Einstellungen</span><span lang="en" data-l="en">Cookie settings</span></a>
-      <span class="sep">·</span>
-      <a href="https://www.tradingview.com/u/RolfReber25/" target="_blank" rel="noopener">TradingView</a>
-      <span class="sep">·</span>
-      <a href="https://x.com/rolfreber25" target="_blank" rel="noopener">X</a>
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <p class="foot-name"><b>Rolf Reber</b><i>Markt-Radar</i></p>
+        <p class="foot-tag"><span lang="de" data-l="de">Kontext statt Signale</span><span lang="en" data-l="en">Context, not signals</span></p>
+        <p class="foot-mail"><a href="mailto:rolfreber25@mail.grokbot.com">rolfreber25@mail.grokbot.com</a></p>
+      </div>
+      <nav class="foot-col" aria-label="Seiten / Pages">
+        <p class="foot-h"><span lang="de" data-l="de">Entdecken</span><span lang="en" data-l="en">Explore</span></p>
+        <ul>
+          <li><a href="ueber-mich.html"><span lang="de" data-l="de">Über mich</span><span lang="en" data-l="en">About</span></a></li>
+          <li><a href="maps.html"><span lang="de" data-l="de">Tages-Maps</span><span lang="en" data-l="en">Daily maps</span></a></li>
+          <li><a href="angebot.html"><span lang="de" data-l="de">Angebot</span><span lang="en" data-l="en">Offer</span></a></li>
+          <li><a href="free-tool.html">Session Windows · Free Tool</a></li>
+          <li><a href="rr25.html">Markt-Radar RR25</a></li>
+        </ul>
+      </nav>
+      <nav class="foot-col" aria-label="Daten und Hilfe / Data and help">
+        <p class="foot-h"><span lang="de" data-l="de">Daten &amp; Hilfe</span><span lang="en" data-l="en">Data &amp; help</span></p>
+        <ul>
+          <li><a href="maerkte.html"><span lang="de" data-l="de">Märkte</span><span lang="en" data-l="en">Markets</span></a></li>
+          <li><a href="daten.html"><span lang="de" data-l="de">Daten</span><span lang="en" data-l="en">Data</span></a></li>
+          <li><a href="daten.html#cot"><span lang="de" data-l="de">COT Daten</span><span lang="en" data-l="en">COT Data</span></a></li>
+          <li><a href="fragen.html">FAQ</a></li>
+          <li><a href="kontakt.html"><span lang="de" data-l="de">Kontakt</span><span lang="en" data-l="en">Contact</span></a></li>
+        </ul>
+      </nav>
+      <nav class="foot-col foot-col-legal" aria-label="Rechtliches und Links / Legal and links">
+        <p class="foot-h"><span lang="de" data-l="de">Rechtliches &amp; Links</span><span lang="en" data-l="en">Legal &amp; links</span></p>
+        <ul>
+          <li><a href="impressum.html"><span lang="de" data-l="de">Impressum</span><span lang="en" data-l="en">Imprint</span></a></li>
+          <li><a href="datenschutz.html"><span lang="de" data-l="de">Datenschutz</span><span lang="en" data-l="en">Privacy</span></a></li>
+          <li><a href="#" data-cookie-settings><span lang="de" data-l="de">Cookie-Einstellungen</span><span lang="en" data-l="en">Cookie settings</span></a></li>
+          <li><a href="https://www.tradingview.com/u/RolfReber25/" target="_blank" rel="noopener">TradingView<span aria-hidden="true"> ↗</span></a></li>
+          <li><a href="https://x.com/rolfreber25" target="_blank" rel="noopener">X<span aria-hidden="true"> ↗</span></a></li>
+        </ul>
+      </nav>
     </div>
-
+    <div class="foot-bottom">
+      <p class="risk"><span lang="de" data-l="de">Handeln an der Börse bringt Verlustrisiko mit sich; Markt-Radar ersetzt weder deine Beurteilung noch dein Risikomanagement.</span><span lang="en" data-l="en">Trading involves risk of loss; Markt-Radar does not replace your own judgment or your risk management.</span> <span lang="de" data-l="de">Keine Anlageberatung.</span><span lang="en" data-l="en">Not investment advice.</span></p>
+      <p class="copy">© 2026 Rolf Reber · Markt-Radar</p>
+    </div>
   </div>
 </footer>
 
@@ -163,6 +190,6 @@
 </div>
 <dialog id="lb" aria-label="Bild / Image"><button type="button" class="lb-x" aria-label="Schliessen / Close">×</button></dialog>
 <button type="button" class="to-top" id="to-top" hidden><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg><span lang="de" data-l="de">Nach oben</span><span lang="en" data-l="en">Back to top</span></button>
-<script src="app.js?v=019c0a74e6"></script>
+<script src="app.js?v=31486bc5e9"></script>
 </body>
 </html>
