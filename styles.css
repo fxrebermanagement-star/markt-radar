@@ -648,3 +648,14 @@ html.mr-scrolled .cookie{bottom:20px}
 .nav-dd-menu a[aria-current="page"]{color:var(--teal)}
 .mnav a[aria-current="page"],.mnav-dd-btn.is-current{color:var(--teal);border-color:var(--teal)}
 .mnav-panel a[aria-current="page"]{color:var(--teal)}
+
+/* Angebot: Musterausgabe-Link, Nach-oben-Knopf */
+.offer-sample{margin-top:14px;font-size:14.5px;font-weight:550}
+.offer-sample a{color:var(--teal)}
+.to-top{position:fixed;right:20px;bottom:20px;z-index:45;display:inline-flex;align-items:center;gap:7px;padding:10px 14px;border-radius:999px;border:1px solid rgba(60,198,189,.5);background:rgba(15,20,27,.92);color:var(--teal);font:550 13px/1 var(--sans);cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);animation:ttin .2s ease-out}
+.to-top[hidden]{display:none}
+.to-top:hover{background:var(--teal);color:#05211f}
+.to-top:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+@keyframes ttin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (max-width:760px){.to-top{right:14px;bottom:16px;padding:9px 13px}}
+@media (prefers-reduced-motion:reduce){.to-top{animation:none}}
