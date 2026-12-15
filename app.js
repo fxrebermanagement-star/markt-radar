@@ -218,3 +218,162 @@
   fetch("data/cot.json",{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){if(!d||!d.markets||!d.markets.length)throw 0;data=d;render();}).catch(fail);
   new MutationObserver(function(){if(data&&shown!==lg())render();}).observe(root,{attributes:true,attributeFilter:["data-lang"]});
 })();
+
+/* Daten section: tabs + renderers for data/markets.json, data/rates.json, data/meetings.json (all served from this site) */
+(function(){
+  var sec=document.getElementById("daten");if(!sec)return;
+  var root=document.documentElement;
+  var tabs=[].slice.call(sec.querySelectorAll(".dt-tab"));
+  var ids=tabs.map(function(t){return t.getAttribute("data-tab");});
+  var D={},shown={};
+  function lg(){return root.getAttribute("data-lang")==="en"?"en":"de";}
+  function loc(){return lg()==="en"?"en-GB":"de-CH";}
+  function nf(d,min){return new Intl.NumberFormat(loc(),{minimumFractionDigits:min==null?d:min,maximumFractionDigits:d});}
+  function pd(s){var p=s.split("-");return new Date(Date.UTC(+p[0],+p[1]-1,+(p[2]||1)));}
+  function fd(s){return pd(s).toLocaleDateString(loc(),{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"});}
+  function fm(s){return pd(s).toLocaleDateString(loc(),{month:"long",year:"numeric",timeZone:"UTC"});}
+  function sgn(v,d){var r=+(+v).toFixed(d);return (r>0?"+":r<0?"\u2212":"\u00b1")+nf(d).format(Math.abs(r));}
+  function today(){return new Date().toLocaleDateString("en-CA",{timeZone:"Europe/Zurich"});}
+  function E(de,en){return lg()==="en"?en:de;}
+  function wait(id,msg){var el=document.getElementById(id);if(el)el.innerHTML='<p class="cot-wait muted">'+msg+'</p>';}
+  function activate(id,focus){
+    if(ids.indexOf(id)<0)id="cot";
+    tabs.forEach(function(t){var on=t.getAttribute("data-tab")===id;t.setAttribute("aria-selected",on?"true":"false");t.tabIndex=on?0:-1;if(on&&focus)t.focus();
+      var p=document.getElementById(t.getAttribute("data-tab"));if(p)p.hidden=!on;});
+    var a=sec.querySelector('.dt-tab[aria-selected="true"]');if(a&&a.scrollIntoView){var bar=a.parentNode;bar.scrollLeft=Math.max(0,a.offsetLeft-bar.clientWidth/2+a.offsetWidth/2);}
+    render(id);
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener("click",function(){var id=t.getAttribute("data-tab");activate(id);try{history.replaceState(null,"","#"+id);}catch(e){}});
+    t.addEventListener("keydown",function(e){var k=e.key,n=null;if(k==="ArrowRight")n=(i+1)%tabs.length;else if(k==="ArrowLeft")n=(i-1+tabs.length)%tabs.length;else if(k==="Home")n=0;else if(k==="End")n=tabs.length-1;
+      if(n!==null){e.preventDefault();activate(tabs[n].getAttribute("data-tab"),true);}});
+  });
+  function fromHash(scroll){var h=(location.hash||"").slice(1);if(ids.indexOf(h)>=0){activate(h);if(scroll){var y=sec.getBoundingClientRect().top+window.scrollY-80;window.scrollTo(0,y);}return true;}return false;}
+  window.addEventListener("hashchange",function(){fromHash(true);});
+  function load(name){if(!D[name])D[name]=fetch("data/"+name+".json",{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.json();});return D[name];}
+  function fail(id){wait(id,E("Diese Daten konnten nicht geladen werden.","This data could not be loaded."));}
+  function render(id){
+    var l=lg();if(shown[id]===l)return;
+    if(id==="zinsen")Promise.all([load("rates"),load("meetings").catch(function(){return null;})]).then(function(x){rates(x[0],x[1]);shown[id]=l;}).catch(function(){fail("dt-rates");});
+    else if(id==="volatilitaet")load("markets").then(function(d){vol(d);shown[id]=l;}).catch(function(){fail("dt-vol");});
+    else if(id==="saisonalitaet")load("markets").then(function(d){season(d);shown[id]=l;}).catch(function(){fail("dt-season");});
+    else if(id==="korrelationen")load("markets").then(function(d){corr(d);shown[id]=l;}).catch(function(){fail("dt-corr");});
+    else if(id==="zyklen"){cycle();shown[id]=l;}
+  }
+  function pct(v){return nf(2).format(v)+" %";}
+  function nextMeet(m){if(!m||!m.dates)return null;var t=today();for(var i=0;i<m.dates.length;i++){if(m.dates[i]>=t)return m.dates[i];}return null;}
+  function line(pts,W,H,cls){
+    var vs=pts.map(function(p){return p[1];}),mn=Math.min.apply(null,vs),mx=Math.max.apply(null,vs),pad=(mx-mn)*.12||.1;mn-=pad;mx+=pad;
+    var d=pts.map(function(p,i){return (i?"L":"M")+(i/(pts.length-1)*W).toFixed(1)+" "+(H-(p[1]-mn)/(mx-mn)*H).toFixed(1);}).join(" ");
+    return {d:d,mn:mn,mx:mx,y:function(v){return H-(v-mn)/(mx-mn)*H;}};
+  }
+  function rates(d,m){
+    var el=document.getElementById("dt-rates");if(!el)return;var P=d.policy;
+    var banks=[["fed",E("US-Notenbank (Fed)","US Federal Reserve (Fed)"),E("Zielband Federal Funds","Federal funds target range")],
+               ["ecb",E("Europäische Zentralbank (EZB)","European Central Bank (ECB)"),E("Einlagesatz","Deposit facility rate")],
+               ["snb",E("Schweizerische Nationalbank (SNB)","Swiss National Bank (SNB)"),E("SNB-Leitzins","SNB policy rate")],
+               ["boe",E("Bank of England (BoE)","Bank of England (BoE)"),"Bank Rate"]];
+    var h='<div class="dt-cards">';
+    banks.forEach(function(b){var p=P[b[0]];if(!p)return;
+      var val=b[0]==="fed"?nf(2).format(p.lower)+"\u2013"+pct(p.value):pct(p.value);
+      var prev=p.prev==null?"":(b[0]==="fed"&&p.prev_lower!=null?nf(2).format(p.prev_lower)+"\u2013"+pct(p.prev):pct(p.prev));
+      var since=p.monthly?E("seit ","since ")+fm(p.since+"-01"):E("gültig seit ","effective since ")+fd(p.since);
+      var nm=nextMeet(m&&m[b[0]]);
+      h+='<article class="cot-card dt-rate"><header><h4>'+b[1]+'</h4></header><p class="dt-k">'+b[2]+'</p><p class="dt-big">'+val+'</p>'+
+        '<p class="dt-s">'+since+(prev?' · '+E("vorher ","previously ")+prev:'')+'</p>'+
+        (nm?'<p class="dt-s">'+E("Nächster Entscheid: ","Next decision: ")+'<b>'+fd(nm)+'</b></p>':'')+
+        (p.monthly?'<p class="dt-s dt-dim">'+E("Monatswert, Stand ","Monthly value, as of ")+fm(p.date+"-01")+'</p>':'')+'</article>';});
+    h+='</div>';
+    var y=d.yields,s=d.spread_last;
+    h+='<div class="dt-two"><div class="cot-card"><h4>'+E("Staatsanleihen-Renditen","Government bond yields")+'</h4><table class="dt-tbl"><thead><tr><th></th><th>'+E("2 Jahre","2 years")+'</th><th>'+E("10 Jahre","10 years")+'</th></tr></thead><tbody>'+
+      '<tr><th>'+E("USA","US")+'</th><td>'+pct(y.us2.v)+'</td><td>'+pct(y.us10.v)+'</td></tr>'+
+      '<tr><th>'+E("Deutschland","Germany")+'</th><td>'+pct(y.de2.v)+'</td><td>'+pct(y.de10.v)+'</td></tr>'+
+      '<tr class="dt-sum"><th>'+E("Differenz USA \u2212 DE","Spread US \u2212 DE")+'</th><td>'+sgn(s.s2,2)+' '+E("Pp.","pp")+'</td><td>'+sgn(s.s10,2)+' '+E("Pp.","pp")+'</td></tr></tbody></table>'+
+      '<p class="dt-s dt-dim">'+E("Stand USA ","US as of ")+fd(y.us2.date)+' · '+E("Deutschland ","Germany ")+fd(y.de2.date)+'</p></div>';
+    var pts=d.spread2,W=600,H=150,L=line(pts,W,H);
+    var last=pts[pts.length-1];
+    h+='<div class="cot-card"><h4>'+E("Zinsdifferenz 2 Jahre, USA \u2212 Deutschland","2-year spread, US \u2212 Germany")+'</h4>'+
+      '<svg class="dt-chart" viewBox="0 0 '+W+' '+(H+22)+'" preserveAspectRatio="none" role="img" aria-label="'+E("Verlauf der Zinsdifferenz","Spread history")+'">'+
+      '<line class="g" x1="0" x2="'+W+'" y1="'+L.y(L.mx-(L.mx-L.mn)/2).toFixed(1)+'" y2="'+L.y(L.mx-(L.mx-L.mn)/2).toFixed(1)+'"/>'+
+      '<path class="ln" d="'+L.d+'"/><circle cx="'+W+'" cy="'+L.y(last[1]).toFixed(1)+'" r="3.5"/></svg>'+
+      '<p class="dt-axis"><span>'+fm(pts[0][0])+'</span><span>'+E("Hoch ","High ")+nf(2).format(Math.max.apply(null,pts.map(function(p){return p[1];})))+' · '+E("Tief ","Low ")+nf(2).format(Math.min.apply(null,pts.map(function(p){return p[1];})))+' · '+E("aktuell ","now ")+'<b>'+nf(2).format(last[1])+'</b> '+E("Pp.","pp")+'</span><span>'+fm(last[0])+'</span></p></div></div>';
+    el.innerHTML=h;
+  }
+  function unitFmt(m,v){return m.key==="BTCUSD"?nf(0).format(v)+" USD":nf(1).format(v)+" pips";}
+  function vol(d){
+    var el=document.getElementById("dt-vol");if(!el)return;var v=d.vix;
+    var W=600,H=90,L=line(v.series,W,H);
+    var h='<div class="cot-card dt-vix"><div class="dt-vix-l"><h4>VIX</h4><p class="dt-big">'+nf(2).format(v.last)+'</p><p class="dt-s">'+E("Stand ","As of ")+fd(v.date)+'</p>'+
+      '<p class="dt-s">'+E("Jahresmittel ","1-year average ")+nf(2).format(v.avg1y)+' · '+E("Spanne ","range ")+nf(2).format(v.min1y)+'\u2013'+nf(2).format(v.max1y)+'</p></div>'+
+      '<div class="dt-vix-r"><svg class="dt-chart" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" aria-hidden="true"><line class="g" x1="0" x2="'+W+'" y1="'+L.y(v.avg1y).toFixed(1)+'" y2="'+L.y(v.avg1y).toFixed(1)+'"/><path class="ln" d="'+L.d+'"/></svg>'+
+      '<p class="dt-axis"><span>'+fm(v.series[0][0])+'</span><span>'+E("Linie: Jahresmittel","Line: 1-year average")+'</span><span>'+fm(v.series[v.series.length-1][0])+'</span></p></div></div>';
+    h+='<div class="dt-cards dt-cards3">';
+    d.markets.forEach(function(m){var x=m.vol,ratio=x.move14p/x.move1yp,w=Math.min(100,ratio/2*100);
+      h+='<article class="cot-card"><header><h4>'+(lg()==="en"?m.en:m.de)+'</h4><span>'+fd(x.date)+'</span></header><dl class="dt-dl">'+
+        '<div><dt>'+E("Ø Tagesbewegung 14 Tage","Avg daily move 14 days")+'</dt><dd><b>'+unitFmt(m,x.move14)+'</b><small>'+nf(2).format(x.move14p)+' %</small></dd></div>'+
+        '<div><dt>'+E("Ø Tagesbewegung 1 Jahr","Avg daily move 1 year")+'</dt><dd><b>'+unitFmt(m,x.move1y)+'</b><small>'+nf(2).format(x.move1yp)+' %</small></dd></div>'+
+        '<div><dt>'+E("Historische Volatilität 20 Tage","Historical volatility 20 days")+'</dt><dd><b>'+nf(1).format(x.rv20)+' %</b><small>'+E("1 Jahr ","1 year ")+nf(1).format(x.rv1y)+' %</small></dd></div></dl>'+
+        '<div class="dt-ratio"><div class="dt-ratio-bar"><i style="width:'+w.toFixed(1)+'%"></i><em></em></div><p>'+E("14 Tage im Verhältnis zum Jahresmittel","14 days relative to the 1-year average")+' <span>'+nf(2).format(ratio)+'\u00d7</span></p></div></article>';});
+    h+='</div>';el.innerHTML=h;
+  }
+  var smode="mean",cmode="c60";
+  function season(d){
+    var el=document.getElementById("dt-season");if(!el)return;
+    var cur=+today().slice(5,7),mn=[];for(var i=0;i<12;i++)mn.push(new Date(Date.UTC(2020,i,1)).toLocaleDateString(loc(),{month:"short",timeZone:"UTC"}).replace(".",""));
+    var modes=[["mean",E("Ø Veränderung","Avg change")],["med",E("Median","Median")],["pos",E("Anteil positiv","Share positive")]];
+    var h='<div class="dt-seg" role="group">'+modes.map(function(x){return '<button type="button" data-sm="'+x[0]+'" aria-pressed="'+(smode===x[0])+'">'+x[1]+'</button>';}).join("")+'</div>';
+    h+='<div class="dt-scroll"><table class="dt-heat"><thead><tr><th>'+E("Markt","Market")+'</th>'+mn.map(function(x,i){return '<th'+(i+1===cur?' class="cur"':'')+'>'+x+'</th>';}).join("")+'</tr></thead><tbody>';
+    d.markets.forEach(function(m){var s=m.season;
+      h+='<tr><th>'+(lg()==="en"?m.en:m.de)+'<small>'+s.from+'\u2013'+s.to+'</small></th>';
+      s.months.forEach(function(q,i){var v=q[smode],c="",txt="\u2013",a=0;
+        if(v!=null){if(smode==="pos"){a=Math.min(1,Math.abs(v-50)/40);c=v>=50?"p":"n";txt=nf(0).format(v)+" %";}
+          else{var sc=m.key==="BTCUSD"?20:2;a=Math.min(1,Math.abs(v)/sc);c=v>=0?"p":"n";txt=sgn(v,1);}}
+        h+='<td class="'+c+(i+1===cur?' cur':'')+'" style="--a:'+a.toFixed(2)+'" title="n = '+q.n+'">'+txt+'</td>';});
+      h+='</tr>';});
+    h+='</tbody></table></div><p class="dt-s dt-dim">'+E("Monatsveränderung in %, aus Monatsendkursen. Die Farbstärke zeigt die Grösse des Werts. Markierte Spalte: laufender Monat.","Monthly change in %, from month-end prices. Colour strength shows the size of the value. Marked column: current month.")+'</p>';
+    el.innerHTML=h;
+    var sc=el.querySelector(".dt-scroll"),ch=el.querySelector("th.cur");if(sc&&ch&&sc.scrollWidth>sc.clientWidth)sc.scrollLeft=Math.max(0,ch.offsetLeft+ch.offsetWidth+8-sc.clientWidth);
+    [].forEach.call(el.querySelectorAll("[data-sm]"),function(b){b.addEventListener("click",function(){smode=b.getAttribute("data-sm");season(d);});});
+  }
+  function corr(d){
+    var el=document.getElementById("dt-corr");if(!el)return;var c=d.corr,names={};d.markets.forEach(function(m){names[m.key]=lg()==="en"?m.en:m.de;});
+    var M=c[cmode];
+    var h='<div class="dt-seg" role="group"><button type="button" data-cm="c60" aria-pressed="'+(cmode==="c60")+'">'+E("60 Tage","60 days")+'</button><button type="button" data-cm="c20" aria-pressed="'+(cmode==="c20")+'">'+E("20 Tage","20 days")+'</button></div>';
+    h+='<div class="dt-scroll"><table class="dt-heat dt-corr"><thead><tr><th></th>'+c.keys.map(function(k){return '<th>'+names[k]+'</th>';}).join("")+'</tr></thead><tbody>';
+    c.keys.forEach(function(a,i){h+='<tr><th>'+names[a]+'</th>';c.keys.forEach(function(b,j){var v=M[i][j];
+      h+='<td class="'+(i===j?"diag":v>=0?"p":"n")+'" style="--a:'+(i===j?0:Math.min(1,Math.abs(v))).toFixed(2)+'">'+(i===j?"1":sgn(v,2))+'</td>';});h+='</tr>';});
+    h+='</tbody></table></div><p class="dt-s dt-dim">'+E("Zeitraum ","Period ")+fd(cmode==="c60"?c.from60:c.from20)+' \u2013 '+fd(c.to)+'</p>';
+    el.innerHTML=h;
+    [].forEach.call(el.querySelectorAll("[data-cm]"),function(b){b.addEventListener("click",function(){cmode=b.getAttribute("data-cm");corr(d);});});
+  }
+  var BEN={A:[1927,1945,1965,1981,1999,2019,2035,2053],B:[1926,1935,1945,1953,1962,1972,1980,1989,1999,2007,2016,2026,2034,2043,2053],C:[1924,1931,1942,1951,1958,1969,1978,1985,1996,2005,2012,2023,2032,2039,2050,2059]};
+  function cycle(){
+    var el=document.getElementById("dt-cycle");if(!el)return;
+    var Y0=1924,Y1=2059,W=1080,X0=40,X1=W-20,cy=+today().slice(0,4);
+    function x(y){return X0+(y-Y0)/(Y1-Y0)*(X1-X0);}
+    var rows=[["A",E("«Jahre, in denen Paniken aufgetreten sind und wieder auftreten werden»","“Years in which panics have occurred and will occur again”"),"a"],
+              ["B",E("«Jahre guter Zeiten, hoher Preise und der Zeit zum Verkaufen»","“Years of good times, high prices and the time to sell”"),"b"],
+              ["C",E("«Jahre harter Zeiten, tiefer Preise und einer guten Zeit zum Kaufen»","“Years of hard times, low prices and a good time to buy”"),"c"]];
+    var RY={A:70,B:170,C:270},H=330;
+    var s='<svg class="dt-ben" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+E("Benner-Zyklus 1924 bis 2059","Benner cycle 1924 to 2059")+'">';
+    for(var y=1930;y<=2050;y+=10)s+='<line class="g" x1="'+x(y).toFixed(1)+'" x2="'+x(y).toFixed(1)+'" y1="30" y2="300"/><text class="ax" x="'+x(y).toFixed(1)+'" y="320">'+y+'</text>';
+    if(cy>=Y0&&cy<=Y1)s+='<line class="now" x1="'+x(cy).toFixed(1)+'" x2="'+x(cy).toFixed(1)+'" y1="22" y2="300"/><text class="nowt" x="'+x(cy).toFixed(1)+'" y="16">'+cy+'</text>';
+    rows.forEach(function(r){var k=r[0],ry=RY[k],ys=BEN[k];
+      s+='<text class="rl" x="'+X0+'" y="'+(ry-34)+'">'+k+'</text><line class="base" x1="'+X0+'" x2="'+X1+'" y1="'+ry+'" y2="'+ry+'"/>';
+      ys.forEach(function(y,i){var px=x(y).toFixed(1);s+='<circle class="d '+r[2]+(y===cy?' cur':'')+'" cx="'+px+'" cy="'+ry+'" r="'+(y===cy?7:5)+'"/><text class="yl'+(y===cy?' cur':'')+'" x="'+px+'" y="'+(ry+(i%2?24:-12))+'">'+y+'</text>';});
+      for(var i=1;i<ys.length;i++){var mid=x((ys[i]+ys[i-1])/2).toFixed(1);if(k==="A")s+='<text class="gap" x="'+mid+'" y="'+(ry+24)+'">'+(ys[i]-ys[i-1])+'</text>';}
+    });
+    s+='</svg>';
+    var h='<div class="cot-card dt-ben-card"><div class="dt-scroll">'+s+'</div>';
+    h+='<ul class="dt-ben-leg">'+rows.map(function(r){return '<li><i class="'+r[2]+'"></i><span><b>'+r[0]+'</b> '+r[1]+'<small>'+BEN[r[0]].join(" · ")+'</small></span></li>';}).join("")+'</ul>';
+    h+='<p class="dt-s">'+E("Die Zeilennamen sind Benners Bezeichnungen von 1875, sinngemäss übersetzt. Zeile A folgt dem Rhythmus 18, 20 und 16 Jahre. Die Linie markiert das laufende Jahr.","The row names are Benner’s 1875 labels. Row A follows a rhythm of 18, 20 and 16 years. The line marks the current year.")+'</p>';
+    h+='<p class="dt-s">'+E("Ein historisches Rhythmusbild: Manche Jahre trafen ungefähr zu, etwa um 1999/2000 und 2007, andere lagen ein bis zwei Jahre daneben, etwa die Krisen von 1929 und 2020. Keine Prognose und keine Anlageberatung.","A historical rhythm picture: some years roughly matched, such as around 1999/2000 and 2007, others were off by one or two years, such as the crises of 1929 and 2020. Not a forecast and no investment advice.")+'</p></div>';
+    el.innerHTML=h;
+    var sc=el.querySelector(".dt-scroll"),nw=el.querySelector(".dt-ben .now");
+    if(sc&&nw&&sc.scrollWidth>sc.clientWidth){var f=function(){var svg=el.querySelector(".dt-ben"),k=svg.getBoundingClientRect().width/W;sc.scrollLeft=Math.max(0,x(cy)*k-sc.clientWidth/2);};f();requestAnimationFrame(f);}
+  }
+  new MutationObserver(function(){var a=sec.querySelector('.dt-tab[aria-selected="true"]');if(a)render(a.getAttribute("data-tab"));}).observe(root,{attributes:true,attributeFilter:["data-lang"]});
+  if(!fromHash(false))activate("cot");
+  if(location.hash&&ids.indexOf(location.hash.slice(1))>=0)setTimeout(function(){fromHash(true);},60);
+})();
+
