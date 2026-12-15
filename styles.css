@@ -660,3 +660,12 @@ html.mr-scrolled .cookie{bottom:20px}
 @keyframes ttin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media (max-width:760px){.to-top{right:14px;bottom:16px;padding:9px 13px}}
 @media (prefers-reduced-motion:reduce){.to-top{animation:none}}
+
+/* Angebot mit fünf Karten: untere Reihe mittig, ohne einzelne Waise */
+@media (min-width:1061px){
+  .offer-grid .offer:nth-child(4){grid-column:2/span 2}
+  .offer-grid .offer:nth-child(5){grid-column:4/span 2}
+}
+@media (min-width:681px) and (max-width:1060px){
+  .offer-grid .offer:nth-child(5){grid-column:1/-1;width:calc(50% - 11px);justify-self:center}
+}
