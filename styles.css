@@ -627,3 +627,11 @@ html.mr-scrolled .cookie{bottom:20px}
   .dt-heat tbody th{background:var(--bg)}
 }
 
+
+/* ===== v17: Daten dropdown in the header; phone row with two dropdowns ===== */
+@media (max-width:460px){
+  .mnav-in{gap:1px;padding-left:3px;padding-right:3px}
+  .mnav-in>a,.mnav-in .mnav-dd-btn{padding-left:3.5px;padding-right:3.5px;font-size:11.4px}
+  .mnav-in .mnav-dd-btn{gap:2px}
+  .mnav-in .mnav-dd-btn .nav-dd-car{width:8px}
+}
