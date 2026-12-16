@@ -815,3 +815,12 @@ figcaption{margin-top:12px;font-size:13px;line-height:1.55;color:var(--soft);tex
 .prose .about-contact{margin:22px 0 0;font-size:15.5px;font-weight:550}
 .about-contact a{color:var(--teal)}
 .about-contact a:hover{text-decoration:underline;text-underline-offset:3px}
+
+/* ===== Startseite nur Handy (<=760px): Foto etwas tiefer, Ticker direkt unter der Menüleiste ===== */
+@media (max-width:760px){
+  .hero-bg img{transform:translateY(6%) scale(1.12);transform-origin:50% 0}
+}
+@media (max-width:760px) and (max-height:926px){
+  .hero-stage .tv-ticker{top:0;bottom:auto;border-bottom:1px solid var(--line2)}
+  .cookie{bottom:16px}
+}
