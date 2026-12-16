@@ -709,7 +709,7 @@ figcaption{margin-top:12px;font-size:13px;line-height:1.55;color:var(--soft);tex
 .prose p{font-size:17.5px;line-height:1.7;color:#c4cddb;max-width:60ch;margin:0 0 20px}
 .prose p:last-child{margin-bottom:0}
 .about-photo{margin:0;position:sticky;top:150px}
-.about-photo img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover}
+.about-photo img:not(.about-sign){width:100%;height:auto;aspect-ratio:1/1;object-fit:cover}
 @media (max-width:1060px){
   .about-grid{grid-template-columns:1fr;gap:40px}
   .about-photo{order:-1;position:static;max-width:560px}
@@ -796,4 +796,8 @@ figcaption{margin-top:12px;font-size:13px;line-height:1.55;color:var(--soft);tex
 /* Über mich: Zigarrenfoto kleiner und dezent dunkler */
 .about-photo{max-width:360px;margin-inline:auto;width:100%}
 @media (max-width:760px){.about-photo{max-width:280px}}
-.about-photo img{filter:brightness(.86)}
+.about-photo img:not(.about-sign){filter:brightness(.86)}
+
+/* Über mich: Unterschrift mittig unter dem Foto */
+.about-sign{display:block;width:52%;max-width:190px;height:auto;margin:20px auto 0}
+@media (max-width:760px){.about-sign{width:54%;max-width:150px;margin-top:16px}}
