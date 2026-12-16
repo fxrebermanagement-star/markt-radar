@@ -801,3 +801,9 @@ figcaption{margin-top:12px;font-size:13px;line-height:1.55;color:var(--soft);tex
 /* Über mich: Unterschrift mittig unter dem Foto */
 .about-sign{display:block;width:52%;max-width:190px;height:auto;margin:20px auto 0}
 @media (max-width:760px){.about-sign{width:54%;max-width:150px;margin-top:16px}}
+
+/* Über mich: Unterschrift ausserhalb des Foto-Rahmens, direkt auf dem Seitenhintergrund */
+.about-media{width:100%;max-width:360px;margin-inline:auto;position:sticky;top:150px}
+.about-media .about-photo{max-width:none}
+@media (max-width:1060px){.about-media{order:-1;position:static}}
+@media (max-width:760px){.about-media{max-width:280px}}
