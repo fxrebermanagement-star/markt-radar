@@ -29,7 +29,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/favicon-192.png">
 <link rel="preload" href="assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=451d388839">
+<link rel="stylesheet" href="styles.css?v=4479ddf45f">
 <script>
 (function(){try{var s=localStorage.getItem("mr-lang");var l=s||((navigator.language||"de").toLowerCase().indexOf("de")===0?"de":"en");if(l!=="de"&&l!=="en")l="de";var d=document.documentElement;d.lang=l;d.setAttribute("data-lang",l);}catch(e){}})();
 </script>
@@ -58,7 +58,21 @@
           <a href="rr25.html">Markt-Radar RR25</a>
         </div>
       </div>
-      <a href="maerkte.html"><span lang="de" data-l="de">Märkte</span><span lang="en" data-l="en">Markets</span></a>
+            <div class="nav-dd">
+        <button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="dd-maerkte" aria-haspopup="true"><span lang="de" data-l="de">Märkte</span><span lang="en" data-l="en">Markets</span><svg class="nav-dd-car" viewBox="0 0 10 6" width="10" height="6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-dd-menu" id="dd-maerkte">
+              <div class="mnav-dd">
+      <button type="button" class="mnav-dd-btn" aria-expanded="false" aria-controls="mdd-maerkte"><span lang="de" data-l="de">Märkte</span><span lang="en" data-l="en">Markets</span><svg class="nav-dd-car" viewBox="0 0 10 6" width="10" height="6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+
+          <a href="maerkte.html#devisen"><span lang="de" data-l="de">Devisen</span><span lang="en" data-l="en">Forex</span></a>
+          <a href="maerkte.html#indizes"><span lang="de" data-l="de">Indizes</span><span lang="en" data-l="en">Indices</span></a>
+          <a href="maerkte.html#rohstoffe"><span lang="de" data-l="de">Rohstoffe</span><span lang="en" data-l="en">Commodities</span></a>
+          <a href="maerkte.html#krypto"><span lang="de" data-l="de">Krypto</span><span lang="en" data-l="en">Crypto</span></a>
+          <a href="charts.html"><span lang="de" data-l="de">Charts</span><span lang="en" data-l="en">Charts</span></a>
+        </div>
+      </div>
+
       <div class="nav-dd">
         <button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="dd-daten" aria-haspopup="true"><span lang="de" data-l="de">Daten</span><span lang="en" data-l="en">Data</span><svg class="nav-dd-car" viewBox="0 0 10 6" width="10" height="6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <div class="nav-dd-menu" id="dd-daten">
@@ -113,6 +127,14 @@
           <a href="daten.html#zyklen"><span lang="de" data-l="de">Zyklen</span><span lang="en" data-l="en">Cycles</span></a>
   </div>
 </nav>
+  <div class="mnav-panel" id="mdd-maerkte" hidden>
+          <a href="maerkte.html"><span lang="de" data-l="de">Märkte</span><span lang="en" data-l="en">Markets</span></a>
+          <a href="maerkte.html#devisen"><span lang="de" data-l="de">Devisen</span><span lang="en" data-l="en">Forex</span></a>
+          <a href="maerkte.html#indizes"><span lang="de" data-l="de">Indizes</span><span lang="en" data-l="en">Indices</span></a>
+          <a href="maerkte.html#rohstoffe"><span lang="de" data-l="de">Rohstoffe</span><span lang="en" data-l="en">Commodities</span></a>
+          <a href="maerkte.html#krypto"><span lang="de" data-l="de">Krypto</span><span lang="en" data-l="en">Crypto</span></a>
+          <a href="charts.html"><span lang="de" data-l="de">Charts</span><span lang="en" data-l="en">Charts</span></a>
+  </div>
 <main id="main">
 <header class="ph"><div class="wrap">
       <p class="eyebrow" lang="de" data-l="de">Häufige Fragen</p><p class="eyebrow" lang="en" data-l="en">Frequently asked questions</p>
@@ -151,6 +173,7 @@
         <p class="foot-h"><span lang="de" data-l="de">Daten &amp; Hilfe</span><span lang="en" data-l="en">Data &amp; help</span></p>
         <ul>
           <li><a href="maerkte.html"><span lang="de" data-l="de">Märkte</span><span lang="en" data-l="en">Markets</span></a></li>
+          <li><a href="charts.html">Charts</a></li>
           <li><a href="daten.html"><span lang="de" data-l="de">Daten</span><span lang="en" data-l="en">Data</span></a></li>
           <li><a href="daten.html#cot"><span lang="de" data-l="de">COT Daten</span><span lang="en" data-l="en">COT Data</span></a></li>
           <li><a href="fragen.html">FAQ</a></li>
@@ -183,6 +206,6 @@
 </div>
 <dialog id="lb" aria-label="Bild / Image"><button type="button" class="lb-x" aria-label="Schliessen / Close">×</button></dialog>
 <button type="button" class="to-top" id="to-top" hidden><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg><span lang="de" data-l="de">Nach oben</span><span lang="en" data-l="en">Back to top</span></button>
-<script src="app.js?v=31486bc5e9"></script>
+<script src="app.js?v=ac2ab1fd5e"></script>
 </body>
 </html>

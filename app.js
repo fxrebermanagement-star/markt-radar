@@ -54,11 +54,11 @@
       {title:de?"Rohstoffe":"Commodities",originalTitle:"Commodities",symbols:[pair("OANDA:XAUUSD",de?"Gold":"Gold"),pair("OANDA:XAGUSD",de?"Silber":"Silver"),pair("OANDA:WTICOUSD",de?"Rohöl WTI":"Crude oil WTI"),pair("OANDA:BCOUSD",de?"Rohöl Brent":"Crude oil Brent")]},
       {title:de?"Krypto":"Crypto",originalTitle:"Crypto",symbols:[pair("BITSTAMP:BTCUSD","Bitcoin"),pair("BITSTAMP:ETHUSD","Ethereum"),pair("BITSTAMP:XRPUSD","XRP"),pair("COINBASE:SOLUSD","Solana")]}
     ]};}},
+    advanced:{js:"advanced-chart",cfg:function(l,s){return {autosize:true,symbol:s.getAttribute("data-sym")||"FX:EURUSD",interval:"D",timezone:"Europe/Zurich",theme:"dark",style:"1",locale:loc(l),backgroundColor:"rgba(11, 15, 20, 1)",gridColor:"rgba(255, 255, 255, 0.05)",hide_top_toolbar:false,hide_legend:false,allow_symbol_change:false,save_image:false,calendar:false,hide_volume:false,support_host:"https://www.tradingview.com"};}},
     mini:{js:"mini-symbol-overview",cfg:function(l,s){return {symbol:s.getAttribute("data-sym"),width:"100%",height:"100%",locale:loc(l),dateRange:"1M",colorTheme:"dark",isTransparent:true,autosize:true,largeChartUrl:""};}}
   };
-  function mountAll(){
-    var l=lang();
-    document.querySelectorAll("[data-tv-widget]").forEach(function(s){
+  window.mrMountOne=function(s){
+      var l=lang();
       s.innerHTML="";
       var d=T[s.getAttribute("data-tv-widget")];if(!d)return;
       var c=document.createElement("div");c.className="tradingview-widget-container";c.style.width="100%";c.style.height="100%";
@@ -67,8 +67,10 @@
       sc.src="https://s3.tradingview.com/external-embedding/embed-widget-"+d.js+".js";
       sc.text=JSON.stringify(d.cfg(l,s));
       c.appendChild(sc);s.appendChild(c);
-    });
-    rendered=l;
+  }
+  function mountAll(){
+    document.querySelectorAll("[data-tv-widget]").forEach(function(s){window.mrMountOne(s);});
+    rendered=lang();
   }
   function unmountAll(){document.querySelectorAll("[data-tv-widget]").forEach(function(s){s.innerHTML="";});rendered=null;}
   var banner=document.getElementById("cookie-banner");
@@ -407,3 +409,24 @@
   upd();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(upd);
 })();
 
+/* Charts-Seite: Markt wählen (Gruppen Devisen, Indizes, Rohstoffe, Krypto) */
+(function(){
+  var pick=document.getElementById("ch-picker"),chart=document.querySelector('.ch-chart[data-tv-widget="advanced"]');
+  if(!pick||!chart)return;
+  var btns=[].slice.call(pick.querySelectorAll(".ch-sym"));
+  function select(sym,push){
+    var b=null;btns.forEach(function(x){if(x.getAttribute("data-sym")===sym)b=x;});
+    if(!b)return false;
+    btns.forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false");});
+    if(chart.getAttribute("data-sym")!==sym){
+      chart.setAttribute("data-sym",sym);
+      var on=document.documentElement.getAttribute("data-tv")==="on";
+      if(on){chart.innerHTML="";window.mrMountOne(chart);}
+    }
+    if(push){try{history.replaceState(null,"","#"+sym);}catch(e){}}
+    return true;
+  }
+  btns.forEach(function(b){b.addEventListener("click",function(){select(b.getAttribute("data-sym"),true);});});
+  function fromHash(){var h=decodeURIComponent(location.hash.slice(1));if(h)select(h,false);}
+  window.addEventListener("hashchange",fromHash);fromHash();
+})();

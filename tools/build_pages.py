@@ -24,6 +24,7 @@ PAGES=[
  ('free-tool.html','offer','Session Windows · Free Tool · Rolf Reber · Markt-Radar','Session Windows · Free Tool · Rolf Reber · Markt-Radar','Session Windows (Free Tool): ein freier Open-Source-Indikator für TradingView mit den Handelssitzungen Asien, London und New York.','Session Windows (Free Tool): a free open-source indicator for TradingView showing the Asia, London and New York trading sessions.','free-tool','Session Windows · Free Tool'),
  ('rr25.html','offer','Markt-Radar · RR25 · Rolf Reber','Markt-Radar · RR25 · Rolf Reber','Markt-Radar · RR25: der Indikator für TradingView mit Sitzungsfenstern und Referenzmarken. Kontext statt Signale.','Markt-Radar · RR25: the TradingView indicator with session windows and reference levels. Context, not signals.','rr25','Markt-Radar · RR25'),
  ('maerkte.html','markets','Märkte · Rolf Reber · Markt-Radar','Markets · Rolf Reber · Markt-Radar','Kurse im Überblick: Devisen, Indizes, Rohstoffe und Krypto. Zur Orientierung, nicht als Handelsempfehlung.','Quotes at a glance: forex, indices, commodities and crypto. For orientation, not as trading advice.','maerkte','Märkte'),
+ ('charts.html','markets','Charts · Rolf Reber · Markt-Radar','Charts · Rolf Reber · Markt-Radar','Kerzencharts von TradingView für Devisen, Indizes, Rohstoffe und Krypto. Zur Orientierung, keine Anlageberatung.','Candlestick charts from TradingView for forex, indices, commodities and crypto. For orientation, not investment advice.','maerkte','Charts'),
  ('daten.html','data','Daten · Rolf Reber · Markt-Radar','Data · Rolf Reber · Markt-Radar','Marktdaten im Überblick: COT, Zinsen, Volatilität, Saisonalität, Korrelationen und der Benner-Zyklus aus offiziellen und frei nutzbaren Quellen.','Market data at a glance: COT, rates, volatility, seasonality, correlations and the Benner cycle from official and freely usable sources.','daten','Daten'),
  ('fragen.html','faq','FAQ · Rolf Reber · Markt-Radar','FAQ · Rolf Reber · Markt-Radar','Häufige Fragen zu Markt-Radar, kurz und sachlich beantwortet.','Frequently asked questions about Markt-Radar, answered briefly and plainly.','fragen','FAQ'),
  ('kontakt.html','contact','Kontakt · Rolf Reber · Markt-Radar','Contact · Rolf Reber · Markt-Radar','Kontakt zu Rolf Reber: X, TradingView oder E-Mail.','Contact Rolf Reber: X, TradingView or email.','kontakt','Kontakt'),
@@ -47,11 +48,11 @@ def meta(file,td,te,dd,slug,name):
         '<meta name="twitter:title" content="%s">'%esc(td),'<meta name="twitter:description" content="%s">'%esc(ogd),'<meta name="twitter:image" content="%s">'%img,'<meta name="twitter:image:alt" content="%s">'%esc(alt)]
     return '\n'.join(m)
 def mark_current(t,key,file):
-    want={'about':'ueber-mich.html','maps':'maps.html','markets':'maerkte.html','faq':'fragen.html','contact':'kontakt.html'}
+    want={'about':'ueber-mich.html','maps':'maps.html','faq':'fragen.html','contact':'kontakt.html'}
     if key in want:
         a='<a href="%s">'%want[key]; assert a in t; t=t.replace(a,'<a href="%s" aria-current="page">'%want[key])
-    if key in ('offer','data'):
-        for ctl,cls in (('dd-ind' if key=='offer' else 'dd-daten','nav-dd-btn'),('mdd-panel' if key=='offer' else 'mdd-daten','mnav-dd-btn')):
+    if key in ('offer','data','markets'):
+        for ctl,cls in ({'offer':('dd-ind','mdd-panel'),'data':('dd-daten','mdd-daten'),'markets':('dd-maerkte','mdd-maerkte')}[key][0:1]+('nav-dd-btn',),{'offer':('dd-ind','mdd-panel'),'data':('dd-daten','mdd-daten'),'markets':('dd-maerkte','mdd-maerkte')}[key][1:2]+('mnav-dd-btn',)):
             a='class="%s" aria-expanded="false" aria-controls="%s"'%(cls,ctl); assert t.count(a)==1
             t=t.replace(a,'class="%s is-current" aria-expanded="false" aria-controls="%s"'%(cls,ctl))
     if file in ('free-tool.html','rr25.html'):

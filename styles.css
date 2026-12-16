@@ -824,3 +824,21 @@ figcaption{margin-top:12px;font-size:13px;line-height:1.55;color:var(--soft);tex
   .hero-stage .tv-ticker{top:0;bottom:auto;border-bottom:1px solid var(--line2)}
   .cookie{bottom:16px}
 }
+
+/* ===== Märkte in vier Gruppen + Charts-Seite ===== */
+.mk-grp{margin:0 0 56px;scroll-margin-top:150px}
+.mk-grp-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;margin:0 0 20px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.mk-grp-h h2{margin:0;font-size:clamp(22px,2.2vw,26px)}
+.mk-chart{font-size:14.5px;font-weight:550;color:var(--teal)}
+.tv-ph + .mk-grp{margin-top:8px}
+.ch-picker{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 28px;margin:0 0 28px}
+.ch-grp-h{margin:0 0 10px;font:500 11px/1.2 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--soft)}
+.ch-syms{display:flex;flex-wrap:wrap;gap:6px 4px}
+.ch-sym{all:unset;cursor:pointer;padding:8px 11px;border-radius:8px;font:500 14px/1.2 var(--sans);color:var(--text-2)}
+.ch-sym:hover{color:var(--text);background:rgba(255,255,255,.05)}
+.ch-sym[aria-pressed="true"]{color:var(--teal);background:rgba(60,198,189,.12)}
+.ch-sym:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+.ch-chart{height:620px;border:1px solid var(--line);border-radius:var(--fr-r);overflow:hidden;background:#0b0f14}
+@media (max-width:900px){.ch-picker{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.mk-grp{margin-bottom:44px}.ch-chart{height:520px}}
+@media (max-width:420px){.ch-picker{grid-template-columns:1fr;gap:16px}}
