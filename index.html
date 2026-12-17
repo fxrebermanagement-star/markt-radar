@@ -29,7 +29,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/favicon-192.png">
 <link rel="preload" href="assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=2c2615dd12">
+<link rel="stylesheet" href="styles.css?v=98d580d1c0">
 <script>
 (function(){try{var s=localStorage.getItem("mr-lang");var l=s||((navigator.language||"de").toLowerCase().indexOf("de")===0?"de":"en");if(l!=="de"&&l!=="en")l="de";var d=document.documentElement;d.lang=l;d.setAttribute("data-lang",l);}catch(e){}})();
 </script>
@@ -162,6 +162,111 @@
   <div class="tv-body"><div class="tv-w" data-tv-widget="ticker"></div></div>
 </div>
 </div>
+
+<section class="sec wr-sec" id="wochen-radar">
+  <div class="wrap">
+    <div class="wr-card">
+      <div class="wr-text">
+        <p class="eyebrow"><span lang="de" data-l="de">Kostenlos · jeden Freitagabend</span><span lang="en" data-l="en">Free · every Friday evening</span></p>
+        <h2 lang="de" data-l="de">Gratis Wochen-Radar</h2><h2 lang="en" data-l="en">Free Weekly Radar</h2>
+        <p class="wr-lead" lang="de" data-l="de">Einmal pro Woche die wichtigsten Marktbewegungen und die Termine der kommenden Woche im Zusammenhang. Kontext statt Signale, in rund 2 Minuten gelesen.</p><p class="wr-lead" lang="en" data-l="en">Once a week, the key market moves and the week ahead in context. Context, not signals, in about 2 minutes of reading.</p>
+      </div>
+      <div class="wr-formwrap">
+        <div class="wr-ok" id="wr-home-ok" role="status" aria-live="polite" hidden>
+          <p lang="de" data-l="de">Danke — deine Anmeldung für das Gratis Wochen-Radar ist eingegangen.</p><p lang="en" data-l="en">Thank you — your signup for the free Weekly Radar has been received.</p>
+        </div>
+        <form class="wr-form" id="wr-home-form" novalidate>
+          <input type="hidden" name="access_key" value="6766bf9b-1eaa-437d-b9ac-7abf94287bca">
+          <input type="hidden" name="subject" value="Gratis Wochen-Radar Anmeldung · rolfreber.com">
+          <input type="hidden" name="from_name" value="Markt-Radar Website">
+          <div class="wr-hp" aria-hidden="true">
+            <label for="wr-home-botcheck">Bitte leer lassen / Leave empty</label>
+            <input id="wr-home-botcheck" name="botcheck" type="checkbox" tabindex="-1" autocomplete="off">
+          </div>
+          <div class="wr-row">
+            <div class="wr-f">
+              <label for="wr-home-email"><span lang="de" data-l="de">E-Mail</span><span lang="en" data-l="en">Email</span></label>
+              <input id="wr-home-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="name@example.com" required>
+            </div>
+            <button type="submit" class="btn primary wr-send" id="wr-home-send"><span class="wr-send-label"><span lang="de" data-l="de">Kostenlos anmelden</span><span lang="en" data-l="en">Subscribe free</span></span></button>
+          </div>
+          <fieldset class="wr-lang">
+            <legend><span lang="de" data-l="de">Sprache</span><span lang="en" data-l="en">Language</span></legend>
+            <label><input type="radio" name="sprache" value="de" checked> Deutsch</label>
+            <label><input type="radio" name="sprache" value="en"> English</label>
+          </fieldset>
+          <p class="wr-note" lang="de" data-l="de">Jeden Freitagabend — 2 Minuten Markt-Kontext, kein Spam, jederzeit abmeldbar.</p><p class="wr-note" lang="en" data-l="en">Every Friday evening — 2 minutes of market context, no spam, unsubscribe anytime.</p>
+          <p class="wr-note wr-priv"><span lang="de" data-l="de">Deine Angaben werden nur für den Versand des Wochen-Radars verwendet. Mehr im</span><span lang="en" data-l="en">Your details are used only to send the Weekly Radar. See the</span> <a href="datenschutz.html"><span lang="de" data-l="de">Datenschutz</span><span lang="en" data-l="en">privacy section</span></a>.</p>
+          <p class="wr-msg" id="wr-home-status" role="status" aria-live="polite" hidden></p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+(function(){
+  var root=document.documentElement;
+  function lg(){return root.getAttribute("data-lang")==="en"?"en":"de";}
+  var T={
+    de:{need:"Bitte eine gültige E-Mail-Adresse angeben.",sending:"Wird gesendet …",fail:"Die Anmeldung konnte gerade nicht gesendet werden. Bitte versuche es in ein paar Minuten erneut oder schreib an info@rolfreber.com."},
+    en:{need:"Please enter a valid email address.",sending:"Sending …",fail:"Your signup could not be sent right now. Please try again in a few minutes or write to info@rolfreber.com."}
+  };
+  var SEND={de:'<span lang="de" data-l="de">Kostenlos anmelden</span><span lang="en" data-l="en">Subscribe free</span>'};
+  var ENDPOINT="https://api.web3forms.com/submit";
+  document.querySelectorAll("form.wr-form").forEach(function(form){
+    var pre=form.id.replace(/-form$/,""),
+        email=form.querySelector('input[name="email"]'),
+        honey=form.querySelector('input[name="botcheck"]'),
+        send=form.querySelector(".wr-send"),
+        sendLabel=form.querySelector(".wr-send-label"),
+        status=document.getElementById(pre+"-status"),
+        okBox=document.getElementById(pre+"-ok"),
+        radios=form.querySelectorAll('input[name="sprache"]'),
+        busy=false,state="";
+    var sendHtml=sendLabel.innerHTML;
+    function showState(){
+      sendLabel.innerHTML=busy?'<span lang="de" data-l="de">'+T.de.sending+'</span><span lang="en" data-l="en">'+T.en.sending+'</span>':sendHtml;
+      if(state){status.hidden=false;status.innerHTML='<span lang="de" data-l="de">'+T.de[state]+'</span><span lang="en" data-l="en">'+T.en[state]+'</span>';}
+      else{status.hidden=true;status.textContent="";}
+    }
+    function syncLang(){var l=lg();radios.forEach(function(r){r.checked=(r.value===l);});}
+    function chosen(){var v=lg();radios.forEach(function(r){if(r.checked)v=r.value;});return v;}
+    syncLang();
+    if(window.MutationObserver){new MutationObserver(syncLang).observe(root,{attributes:true,attributeFilter:["data-lang"]});}
+    form.addEventListener("submit",function(e){
+      e.preventDefault();
+      if(busy)return;
+      var m=email.value.trim();
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m)){state="need";email.setAttribute("aria-invalid","true");showState();email.focus();return;}
+      email.removeAttribute("aria-invalid");
+      if(honey.checked)return;
+      var s=chosen();
+      var payload={
+        access_key:form.querySelector('input[name="access_key"]').value,
+        subject:form.querySelector('input[name="subject"]').value,
+        from_name:form.querySelector('input[name="from_name"]').value,
+        email:m,replyto:m,botcheck:false,
+        "E-Mail":m,
+        "Sprache":s==="en"?"English":"Deutsch",
+        "Anmeldung":"Gratis Wochen-Radar / Free Weekly Radar",
+        "Seite":location.href
+      };
+      busy=true;send.disabled=true;state="";showState();okBox.hidden=true;
+      var ctrl=window.AbortController?new AbortController():null,timer=ctrl?setTimeout(function(){ctrl.abort();},20000):null;
+      fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(payload),signal:ctrl?ctrl.signal:undefined})
+        .then(function(res){return res.json().catch(function(){return {};}).then(function(j){return {ok:res.ok,j:j||{}};});})
+        .then(function(r){
+          busy=false;send.disabled=false;if(timer)clearTimeout(timer);
+          if(r.ok&&r.j.success===true){state="";showState();email.value="";form.hidden=true;okBox.hidden=false;}
+          else{state="fail";showState();}
+        },function(){
+          busy=false;send.disabled=false;if(timer)clearTimeout(timer);
+          state="fail";showState();
+        });
+    });
+  });
+})();
+</script>
 </main>
 
 <footer class="foot">

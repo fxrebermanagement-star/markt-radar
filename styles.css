@@ -845,3 +845,33 @@ figcaption{margin-top:12px;font-size:13px;line-height:1.55;color:var(--soft);tex
 
 /* Wirtschaftstermine als eigener Tab unter Daten: kein Abstand nach oben wie zuvor unter den Tages-Maps */
 .dt-panel .tv-cal{margin-top:0}
+
+/* Gratis Wochen-Radar Anmeldung (Startseite und Angebot) */
+.wr-sec{padding:64px 0}
+.wr-inline{padding:56px 0 8px}
+.wr-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:36px 56px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:38px 40px}
+.wr-text h2{margin:0 0 12px}
+.wr-lead{margin:0;color:var(--muted);font-size:16px;line-height:1.6}
+.wr-form{position:relative}
+.wr-row{display:flex;gap:12px;align-items:flex-end}
+.wr-f{flex:1 1 auto;min-width:0}
+.wr-f label{display:block;font-weight:550;font-size:14.5px;margin:0 0 8px}
+.wr-f input{width:100%;box-sizing:border-box;background:#0b0f14;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:12px 14px;font:inherit;font-size:15.5px;min-height:46px}
+.wr-f input:focus{outline:2px solid var(--teal);outline-offset:1px;border-color:var(--teal)}
+.wr-f input[aria-invalid="true"]{border-color:var(--orange)}
+.wr-send{flex:none;min-height:46px;white-space:nowrap}
+button.btn.primary.wr-send{background:var(--teal);color:#05211f;border-color:transparent}
+button.btn.primary.wr-send:hover{background:#5ad4cc}
+button.btn.primary.wr-send[disabled]{opacity:.65;cursor:progress}
+.wr-lang{border:0;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
+.wr-lang legend{float:left;padding:0;margin:0 4px 0 0;font-size:13.5px;color:var(--muted)}
+.wr-lang label{display:inline-flex;align-items:center;gap:6px;font-size:14px;cursor:pointer}
+.wr-lang input{accent-color:var(--teal);margin:0}
+.wr-note{margin:10px 0 0;font-size:13.5px;line-height:1.5;color:var(--muted)}
+.wr-priv{margin-top:4px}
+.wr-msg{margin:12px 0 0;font-size:14.5px;color:var(--orange)}
+.wr-ok{padding:18px 20px;border-radius:12px;border:1px solid rgba(76,195,138,.55);background:rgba(76,195,138,.1);color:#b9f0d2;font-size:16px;line-height:1.55}
+.wr-ok p{margin:0}
+.wr-hp{position:absolute!important;left:-10000px!important;top:auto;width:1px;height:1px;overflow:hidden;opacity:0}
+@media (max-width:860px){.wr-card{grid-template-columns:1fr;gap:26px;padding:28px 22px}}
+@media (max-width:560px){.wr-row{flex-direction:column;align-items:stretch}.wr-send{justify-content:center}}
