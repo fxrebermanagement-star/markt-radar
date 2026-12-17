@@ -1,14 +1,131 @@
+<style>
+.bo-form{position:relative;max-width:760px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:30px}
+.bo-f{margin:0 0 20px}
+.bo-f label{display:block;font-weight:550;font-size:14.5px;margin:0 0 8px}
+.bo-f .bo-opt{color:var(--muted);font-weight:400}
+.bo-f input,.bo-f textarea{width:100%;box-sizing:border-box;background:#0b0f14;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:12px 14px;font:inherit;font-size:15.5px;min-height:46px}
+.bo-f textarea{min-height:150px;resize:vertical}
+.bo-f input:focus,.bo-f textarea:focus{outline:2px solid var(--teal);outline-offset:1px;border-color:var(--teal)}
+.bo-f input[aria-invalid="true"],.bo-f textarea[aria-invalid="true"]{border-color:var(--orange)}
+.bo-row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.bo-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:6px}
+.bo-msg{margin:16px 0 0;font-size:14.5px;color:var(--orange)}
+.bo-alt{margin:22px 0 0;padding-top:18px;border-top:1px solid var(--line);font-size:14.5px;color:var(--muted)}
+.bo-alt a{color:var(--teal)}
+.bo-hp{position:absolute!important;left:-10000px!important;top:auto;width:1px;height:1px;overflow:hidden;opacity:0}
+button.btn.primary{background:var(--teal);color:#05211f;border-color:transparent}
+button.btn.primary:hover{background:#5ad4cc}
+button.btn.primary[disabled]{opacity:.65;cursor:progress}
+.bo-ok{max-width:760px;margin:0 0 22px;padding:20px 22px;border-radius:12px;border:1px solid rgba(76,195,138,.55);background:rgba(76,195,138,.1);color:#b9f0d2;font-size:16px;line-height:1.55}
+.bo-ok p{margin:0}
+.kf-mail{max-width:760px;margin:22px 0 0;font-size:15.5px;color:var(--muted)}
+.kf-mail a{color:var(--teal)}
+.kf-other{margin-top:44px}
+.kf-other h2{font-size:18px;margin:0 0 16px}
+@media (max-width:600px){.bo-row{grid-template-columns:1fr;gap:0}.bo-form{padding:22px 18px}.bo-actions .btn{width:100%;justify-content:center}}
+</style>
 <header class="ph"><div class="wrap">
       <p class="eyebrow" lang="de" data-l="de">Kontakt</p><p class="eyebrow" lang="en" data-l="en">Contact</p>
       <h1 lang="de" data-l="de">Fragen? Schreib mir.</h1><h1 lang="en" data-l="en">Questions? Get in touch.</h1>
-      <p class="ph-lead" lang="de" data-l="de">Folge auf X, schreibe eine Privatnachricht über TradingView oder sende eine E-Mail an info@rolfreber.com.</p><p class="ph-lead" lang="en" data-l="en">Follow on X, send a private message on TradingView, or email info@rolfreber.com.</p>
+      <p class="ph-lead" lang="de" data-l="de">Nutzen Sie das Kontaktformular, schreiben Sie eine E-Mail an info@rolfreber.com oder eine Privatnachricht über TradingView bzw. X.</p><p class="ph-lead" lang="en" data-l="en">Use the contact form, send an email to info@rolfreber.com or a private message on TradingView or X.</p>
     </div></header>
 <section class="sec" id="kontakt">
   <div class="wrap">
-    <ul class="clist">
-      <li><span class="k"><span lang="de" data-l="de">E-Mail</span><span lang="en" data-l="en">Email</span></span><a href="mailto:info@rolfreber.com">info@rolfreber.com</a></li>
-      <li><span class="k">X</span><a href="https://x.com/rolfreber25" target="_blank" rel="noopener">@rolfreber25<span aria-hidden="true"> ↗</span></a></li>
-      <li><span class="k">TradingView</span><a href="https://www.tradingview.com/u/RolfReber25/" target="_blank" rel="noopener">RolfReber25<span aria-hidden="true"> ↗</span></a></li>
-    </ul>
+    <div class="bo-ok" id="kf-ok" role="status" aria-live="polite" hidden>
+      <p lang="de" data-l="de">Vielen Dank — Ihre Nachricht ist eingegangen. Ich melde mich so bald wie möglich.</p><p lang="en" data-l="en">Thank you — your message has been received. I will get back to you as soon as possible.</p>
+    </div>
+    <form class="bo-form" id="kf-form" novalidate>
+      <div class="bo-row">
+        <div class="bo-f">
+          <label for="kf-name"><span lang="de" data-l="de">Name</span><span lang="en" data-l="en">Name</span> <span class="bo-opt"><span lang="de" data-l="de">(optional)</span><span lang="en" data-l="en">(optional)</span></span></label>
+          <input id="kf-name" name="name" type="text" autocomplete="name">
+        </div>
+        <div class="bo-f">
+          <label for="kf-email"><span lang="de" data-l="de">E-Mail</span><span lang="en" data-l="en">Email</span></label>
+          <input id="kf-email" name="email" type="email" autocomplete="email" required aria-required="true">
+        </div>
+      </div>
+      <div class="bo-f">
+        <label for="kf-msg"><span lang="de" data-l="de">Nachricht</span><span lang="en" data-l="en">Message</span></label>
+        <textarea id="kf-msg" name="nachricht" required aria-required="true"></textarea>
+      </div>
+      <div class="bo-hp" aria-hidden="true">
+        <label for="kf-honey">Bitte leer lassen / Leave empty</label>
+        <input id="kf-honey" name="_honey" type="text" tabindex="-1" autocomplete="off">
+      </div>
+      <div class="bo-actions">
+        <button type="submit" class="btn primary" id="kf-send"><span id="kf-send-label"><span lang="de" data-l="de">Nachricht senden</span><span lang="en" data-l="en">Send message</span></span></button>
+      </div>
+      <p class="bo-msg" id="kf-status" role="status" aria-live="polite" hidden></p>
+      <p class="bo-alt"><span lang="de" data-l="de">Ihre Angaben werden nur zur Beantwortung Ihrer Nachricht verwendet. Mehr dazu im <a href="datenschutz.html">Datenschutz</a>.</span><span lang="en" data-l="en">Your details are used only to answer your message. More in the <a href="datenschutz.html">privacy notice</a>.</span></p>
+    </form>
+    <p class="kf-mail"><span lang="de" data-l="de">Lieber direkt per E-Mail? Schreiben Sie an</span><span lang="en" data-l="en">Prefer email? Write to</span> <a href="mailto:info@rolfreber.com">info@rolfreber.com</a></p>
+    <div class="kf-other">
+      <h2 lang="de" data-l="de">Weitere Kontaktwege</h2><h2 lang="en" data-l="en">Other ways to get in touch</h2>
+      <ul class="clist">
+        <li><span class="k"><span lang="de" data-l="de">E-Mail</span><span lang="en" data-l="en">Email</span></span><a href="mailto:info@rolfreber.com">info@rolfreber.com</a></li>
+        <li><span class="k">X</span><a href="https://x.com/rolfreber25" target="_blank" rel="noopener">@rolfreber25<span aria-hidden="true"> ↗</span></a></li>
+        <li><span class="k">TradingView</span><a href="https://www.tradingview.com/u/RolfReber25/" target="_blank" rel="noopener">RolfReber25<span aria-hidden="true"> ↗</span></a></li>
+      </ul>
+    </div>
   </div>
 </section>
+<script>
+(function(){
+  var MAIL="info@rolfreber.com";
+  var ENDPOINT="https://formsubmit.co/ajax/"+MAIL;
+  var T={
+    de:{send:"Nachricht senden",sending:"Wird gesendet …",need:"Bitte eine gültige E-Mail-Adresse und eine Nachricht eingeben.",fail:"Die Nachricht konnte gerade nicht gesendet werden. Bitte versuchen Sie es in ein paar Minuten erneut oder schreiben Sie direkt an "+MAIL+"."},
+    en:{send:"Send message",sending:"Sending …",need:"Please enter a valid email address and a message.",fail:"Your message could not be sent right now. Please try again in a few minutes or write directly to "+MAIL+"."}
+  };
+  var root=document.documentElement;
+  function lang(){return root.getAttribute("data-lang")==="en"?"en":"de";}
+  var form=document.getElementById("kf-form");
+  if(!form)return;
+  var name=document.getElementById("kf-name"),email=document.getElementById("kf-email"),msg=document.getElementById("kf-msg"),
+      honey=document.getElementById("kf-honey"),send=document.getElementById("kf-send"),sendLabel=document.getElementById("kf-send-label"),
+      status=document.getElementById("kf-status"),okBox=document.getElementById("kf-ok"),busy=false,state="";
+  function emailOk(v){return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);}
+  function showState(){
+    var l=lang();
+    if(state==="need"||state==="fail"){status.hidden=false;status.textContent=T[l][state];}
+    else{status.hidden=true;status.textContent="";}
+    sendLabel.innerHTML=busy?'<span lang="de" data-l="de">'+T.de.sending+'</span><span lang="en" data-l="en">'+T.en.sending+'</span>':'<span lang="de" data-l="de">'+T.de.send+'</span><span lang="en" data-l="en">'+T.en.send+'</span>';
+  }
+  function valid(){
+    var okE=emailOk(email.value.trim()),okM=msg.value.trim().length>0;
+    if(okE)email.removeAttribute("aria-invalid");else email.setAttribute("aria-invalid","true");
+    if(okM)msg.removeAttribute("aria-invalid");else msg.setAttribute("aria-invalid","true");
+    return okE&&okM;
+  }
+  [email,msg].forEach(function(f){f.addEventListener("input",function(){if(state){state="";showState();}f.removeAttribute("aria-invalid");});});
+  if(window.MutationObserver){new MutationObserver(function(){showState();}).observe(root,{attributes:true,attributeFilter:["data-lang"]});}
+  form.addEventListener("submit",function(e){
+    e.preventDefault();
+    if(busy)return;
+    okBox.hidden=true;
+    if(!valid()){state="need";showState();(email.getAttribute("aria-invalid")?email:msg).focus();return;}
+    var l=lang();
+    var payload={
+      _subject:"Markt-Radar · Kontaktanfrage",_template:"table",_captcha:"false",_replyto:email.value.trim(),_honey:honey.value,
+      "Name":name.value.trim()||"–",
+      "E-Mail":email.value.trim(),
+      "Nachricht":msg.value.trim(),
+      "Sprache":l.toUpperCase()
+    };
+    busy=true;send.disabled=true;state="";showState();
+    var ctrl=window.AbortController?new AbortController():null,timer=ctrl?setTimeout(function(){ctrl.abort();},20000):null;
+    fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(payload),signal:ctrl?ctrl.signal:undefined})
+      .then(function(res){return res.json().catch(function(){return {};}).then(function(j){return {ok:res.ok,j:j||{}};});})
+      .then(function(r){
+        var good=r.ok&&(r.j.success==="true"||r.j.success===true);
+        busy=false;send.disabled=false;if(timer)clearTimeout(timer);
+        if(good){state="";showState();name.value="";email.value="";msg.value="";honey.value="";okBox.hidden=false;try{okBox.scrollIntoView({behavior:"smooth",block:"center"});}catch(x){}}
+        else{state="fail";showState();}
+      },function(){
+        busy=false;send.disabled=false;if(timer)clearTimeout(timer);
+        state="fail";showState();
+      });
+  });
+})();
+</script>
