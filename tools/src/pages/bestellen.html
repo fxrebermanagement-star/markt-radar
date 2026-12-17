@@ -1,0 +1,167 @@
+<style>
+.bo-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.bo-steps li{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px 22px 20px}
+.bo-steps .bo-n{font:500 12px/1 var(--mono);letter-spacing:.16em;color:var(--teal);margin:0 0 12px}
+.bo-steps h3{margin:0 0 8px;font-size:18px}
+.bo-steps p{margin:0;color:var(--muted);font-size:15px;line-height:1.55}
+.bo-form{max-width:760px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:30px}
+.bo-f{margin:0 0 20px}
+.bo-f label{display:block;font-weight:550;font-size:14.5px;margin:0 0 8px}
+.bo-f .bo-opt{color:var(--muted);font-weight:400}
+.bo-f input,.bo-f select,.bo-f textarea{width:100%;box-sizing:border-box;background:#0b0f14;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:12px 14px;font:inherit;font-size:15.5px;min-height:46px}
+.bo-f textarea{min-height:110px;resize:vertical}
+.bo-f input:focus,.bo-f select:focus,.bo-f textarea:focus{outline:2px solid var(--teal);outline-offset:1px;border-color:var(--teal)}
+.bo-f.is-rel input{border-color:rgba(60,198,189,.7);box-shadow:0 0 0 3px rgba(60,198,189,.12)}
+.bo-hint{display:none;margin:8px 0 0;font-size:13.5px;color:var(--teal)}
+.bo-f.is-rel .bo-hint{display:block}
+.bo-row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.bo-price{margin:8px 0 0;font-size:14px;color:var(--muted)}
+.bo-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:6px}
+.bo-msg{margin:16px 0 0;font-size:14.5px;color:var(--orange)}
+.bo-msg.is-ok{color:var(--teal)}
+.bo-alt{margin:22px 0 0;padding-top:18px;border-top:1px solid var(--line);font-size:14.5px;color:var(--muted)}
+.bo-alt a{color:var(--teal)}
+.bo-note{margin-top:34px;max-width:760px}
+.bo-note p{color:var(--muted);font-size:13.5px;margin:0}
+@media (max-width:860px){.bo-steps{grid-template-columns:1fr}}
+@media (max-width:600px){.bo-row{grid-template-columns:1fr;gap:0}.bo-form{padding:22px 18px}}
+</style>
+<header class="ph"><div class="wrap">
+  <p class="eyebrow"><span lang="de" data-l="de">Bestellen auf Rechnung</span><span lang="en" data-l="en">Order by invoice</span></p>
+  <h1 lang="de" data-l="de">Bestellen auf Rechnung</h1><h1 lang="en" data-l="en">Order by invoice</h1>
+  <p class="ph-lead" lang="de" data-l="de">Einfach und ohne Online-Zahlung: Sie senden Ihre Bestellung, erhalten eine Rechnung per E-Mail und bezahlen per Überweisung. Danach wird freigeschaltet bzw. das PDF zugestellt.</p><p class="ph-lead" lang="en" data-l="en">Simple, with no online payment: you send your order, receive an invoice by email and pay by bank transfer. After that, access is activated or the PDF is delivered.</p>
+</div></header>
+<section class="sec" id="ablauf">
+  <div class="wrap">
+    <ol class="bo-steps">
+      <li><p class="bo-n">01</p><h3 lang="de" data-l="de">Produkt wählen &amp; Bestelldaten absenden</h3><h3 lang="en" data-l="en">Choose product &amp; send details</h3><p lang="de" data-l="de">Wählen Sie unten das gewünschte Angebot und tragen Sie Ihren Namen und Ihre E-Mail-Adresse ein.</p><p lang="en" data-l="en">Choose the offer you want below and enter your name and email address.</p></li>
+      <li><p class="bo-n">02</p><h3 lang="de" data-l="de">Rechnung per E-Mail erhalten</h3><h3 lang="en" data-l="en">Receive invoice by email</h3><p lang="de" data-l="de">Ich prüfe Ihre Bestellung und sende Ihnen die Rechnung mit den Zahlungsangaben per E-Mail.</p><p lang="en" data-l="en">I review your order and send you the invoice with the payment details by email.</p></li>
+      <li><p class="bo-n">03</p><h3 lang="de" data-l="de">Nach Überweisung freigeschaltet</h3><h3 lang="en" data-l="en">Activated after bank transfer</h3><p lang="de" data-l="de">Sobald die Überweisung eingegangen ist, wird der Zugang freigeschaltet bzw. das PDF zugestellt.</p><p lang="en" data-l="en">As soon as the bank transfer has arrived, access is activated or the PDF is delivered.</p></li>
+    </ol>
+  </div>
+</section>
+<section class="sec" id="bestellformular">
+  <div class="wrap">
+    <form class="bo-form" id="bo-form" novalidate>
+      <div class="bo-f">
+        <label for="bo-produkt"><span lang="de" data-l="de">Produkt</span><span lang="en" data-l="en">Product</span></label>
+        <select id="bo-produkt" name="produkt"></select>
+        <p class="bo-price" id="bo-price" aria-live="polite"></p>
+      </div>
+      <div class="bo-row">
+        <div class="bo-f">
+          <label for="bo-name"><span lang="de" data-l="de">Name</span><span lang="en" data-l="en">Name</span></label>
+          <input id="bo-name" name="name" type="text" autocomplete="name" required>
+        </div>
+        <div class="bo-f">
+          <label for="bo-email"><span lang="de" data-l="de">E-Mail</span><span lang="en" data-l="en">Email</span></label>
+          <input id="bo-email" name="email" type="email" autocomplete="email" required>
+        </div>
+      </div>
+      <div class="bo-row">
+        <div class="bo-f" id="bo-tv-wrap">
+          <label for="bo-tv"><span lang="de" data-l="de">TradingView-Benutzername</span><span lang="en" data-l="en">TradingView username</span> <span class="bo-opt"><span lang="de" data-l="de">(optional)</span><span lang="en" data-l="en">(optional)</span></span></label>
+          <input id="bo-tv" name="tradingview" type="text" autocomplete="off">
+          <p class="bo-hint"><span lang="de" data-l="de">Für die Freischaltung des Indikators Markt-Radar · RR25 auf TradingView benötigt.</span><span lang="en" data-l="en">Needed to activate the Markt-Radar · RR25 indicator on TradingView.</span></p>
+        </div>
+        <div class="bo-f" id="bo-tg-wrap">
+          <label for="bo-tg"><span lang="de" data-l="de">Telegram-Benutzername</span><span lang="en" data-l="en">Telegram username</span> <span class="bo-opt"><span lang="de" data-l="de">(optional)</span><span lang="en" data-l="en">(optional)</span></span></label>
+          <input id="bo-tg" name="telegram" type="text" autocomplete="off">
+          <p class="bo-hint"><span lang="de" data-l="de">Für die Chart-Analyse über Telegram benötigt.</span><span lang="en" data-l="en">Needed for the chart review via Telegram.</span></p>
+        </div>
+      </div>
+      <div class="bo-f">
+        <label for="bo-msg"><span lang="de" data-l="de">Bemerkung</span><span lang="en" data-l="en">Note</span> <span class="bo-opt"><span lang="de" data-l="de">(optional)</span><span lang="en" data-l="en">(optional)</span></span></label>
+        <textarea id="bo-msg" name="bemerkung"></textarea>
+      </div>
+      <div class="bo-actions">
+        <a class="btn primary" id="bo-send" href="mailto:rolfreber25@mail.grokbot.com"><span lang="de" data-l="de">Bestellung per E-Mail senden</span><span lang="en" data-l="en">Send order by email</span></a>
+        <button type="button" class="btn ghost" id="bo-copy"><span lang="de" data-l="de">Bestelltext kopieren</span><span lang="en" data-l="en">Copy order details</span></button>
+      </div>
+      <p class="bo-msg" id="bo-status" role="status" aria-live="polite" hidden></p>
+      <p class="bo-alt"><span lang="de" data-l="de">Öffnet sich kein E-Mail-Programm? Kopieren Sie den Bestelltext und senden Sie ihn an</span><span lang="en" data-l="en">No email program opens? Copy the order details and send them to</span> <a href="mailto:rolfreber25@mail.grokbot.com">rolfreber25@mail.grokbot.com</a>.</p>
+    </form>
+    <div class="bo-note">
+      <p lang="de" data-l="de">Alle Inhalte dienen der Information und Weiterbildung und sind keine Anlageberatung im Sinne des FIDLEG. Entscheiden tut jeder selbst.</p><p lang="en" data-l="en">All content is for information and education only and is not investment advice. Everyone decides for themselves.</p>
+    </div>
+  </div>
+</section>
+<script>
+(function(){
+  var MAIL="rolfreber25@mail.grokbot.com";
+  var P=[
+    {s:"newsletter-taeglich",n:"01",de:"Newsletter täglich",en:"Daily newsletter",pd:"57 USD pro Monat",pe:"57 USD per month",a:["newsletter-täglich","morgen-radar"]},
+    {s:"newsletter-woechentlich",n:"02",de:"Newsletter wöchentlich",en:"Weekly newsletter",pd:"27 USD pro Monat",pe:"27 USD per month",a:["newsletter-wöchentlich","wochen-radar"]},
+    {s:"strategie-check",n:"03",de:"Strategie-Check",en:"Strategy check",pd:"290 USD einmalig",pe:"290 USD one-time",a:[]},
+    {s:"portfolio-analyse",n:"04",de:"Portfolio-Analyse",en:"Portfolio review",pd:"ab 390 USD einmalig",pe:"from 390 USD one-time",a:[]},
+    {s:"rr25",n:"05",de:"Markt-Radar · RR25",en:"Markt-Radar · RR25",pd:"57 USD pro Monat",pe:"57 USD per month",a:["rr25-karte","markt-radar-rr25"],tv:true},
+    {s:"komplett-paket",n:"06",de:"Komplett-Paket",en:"Complete bundle",pd:"99 USD pro Monat",pe:"99 USD per month",a:["komplett"],tv:true},
+    {s:"chart-analyse-telegram",n:"07",de:"Chart-Analyse über Telegram",en:"Chart review via Telegram",pd:"380 USD pro Stunde",pe:"380 USD per hour",a:["chart-analyse"],tg:true},
+    {s:"kompakt-leitfaden",n:"08",de:"Kompakt-Leitfaden (PDF)",en:"Compact guide (PDF)",pd:"84 USD einmalig",pe:"84 USD one-time",a:["leitfaden"]}
+  ];
+  var T={
+    de:{none:"Bitte wählen …",need:"Bitte Produkt, Name und eine gültige E-Mail-Adresse angeben.",copied:"Bestelltext kopiert.",copyfail:"Kopieren nicht möglich. Bitte den Text von Hand markieren.",subj:"Bestellung Markt-Radar: ",hello:"Guten Tag",intro:"Ich möchte folgendes Angebot bestellen:",prod:"Produkt",price:"Preis",name:"Name",mail:"E-Mail",tv:"TradingView-Benutzername",tg:"Telegram-Benutzername",note:"Bemerkung",end:"Bitte senden Sie mir die Rechnung per E-Mail. Vielen Dank.",price_l:"Preis: "},
+    en:{none:"Please choose …",need:"Please choose a product and enter your name and a valid email address.",copied:"Order details copied.",copyfail:"Copying is not possible. Please select the text manually.",subj:"Order Markt-Radar: ",hello:"Hello",intro:"I would like to order the following offer:",prod:"Product",price:"Price",name:"Name",mail:"Email",tv:"TradingView username",tg:"Telegram username",note:"Note",end:"Please send me the invoice by email. Thank you.",price_l:"Price: "}
+  };
+  var root=document.documentElement;
+  function lang(){return root.getAttribute("data-lang")==="en"?"en":"de";}
+  var sel=document.getElementById("bo-produkt"),price=document.getElementById("bo-price"),
+      name=document.getElementById("bo-name"),email=document.getElementById("bo-email"),
+      tv=document.getElementById("bo-tv"),tg=document.getElementById("bo-tg"),note=document.getElementById("bo-msg"),
+      tvw=document.getElementById("bo-tv-wrap"),tgw=document.getElementById("bo-tg-wrap"),
+      send=document.getElementById("bo-send"),copy=document.getElementById("bo-copy"),status=document.getElementById("bo-status");
+  if(!sel)return;
+  function cur(){for(var i=0;i<P.length;i++){if(P[i].s===sel.value)return P[i];}return null;}
+  function fillOptions(){
+    var l=lang(),v=sel.value;
+    sel.innerHTML="";
+    var o=document.createElement("option");o.value="";o.textContent=T[l].none;sel.appendChild(o);
+    P.forEach(function(p){var x=document.createElement("option");x.value=p.s;x.textContent=p.n+" · "+p[l]+" · "+(l==="en"?p.pe:p.pd);sel.appendChild(x);});
+    sel.value=v;
+  }
+  function refresh(){
+    var l=lang(),p=cur();
+    price.textContent=p?T[l].price_l+(l==="en"?p.pe:p.pd):"";
+    tvw.classList.toggle("is-rel",!!(p&&p.tv));
+    tgw.classList.toggle("is-rel",!!(p&&p.tg));
+    updateLink();
+  }
+  function text(){
+    var l=lang(),p=cur(),t=T[l],lines=[];
+    lines.push(t.hello,"",t.intro,"",t.prod+": "+(p?p.n+" · "+p[l]:"–"));
+    if(p)lines.push(t.price+": "+(l==="en"?p.pe:p.pd));
+    lines.push(t.name+": "+name.value.trim(),t.mail+": "+email.value.trim());
+    if(tv.value.trim())lines.push(t.tv+": "+tv.value.trim());
+    if(tg.value.trim())lines.push(t.tg+": "+tg.value.trim());
+    if(note.value.trim())lines.push("",t.note+":",note.value.trim());
+    lines.push("",t.end);
+    return lines.join("\n");
+  }
+  function subject(){var l=lang(),p=cur();return T[l].subj+(p?p[l]:"");}
+  function updateLink(){send.href="mailto:"+MAIL+"?subject="+encodeURIComponent(subject())+"&body="+encodeURIComponent(text());}
+  function valid(){
+    var ok=!!cur()&&name.value.trim()!==""&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim());
+    if(!ok){status.hidden=false;status.classList.remove("is-ok");status.textContent=T[lang()].need;}
+    return ok;
+  }
+  function preselect(){
+    var q="";
+    try{q=(new URLSearchParams(location.search).get("produkt")||"").toLowerCase().trim();}catch(e){}
+    if(!q&&location.hash.length>1)q=location.hash.slice(1).toLowerCase();
+    if(!q)return;
+    for(var i=0;i<P.length;i++){if(P[i].s===q||P[i].a.indexOf(q)>=0||P[i].n===q){sel.value=P[i].s;return;}}
+  }
+  fillOptions();preselect();refresh();
+  sel.addEventListener("change",function(){status.hidden=true;refresh();});
+  [name,email,tv,tg,note].forEach(function(f){f.addEventListener("input",function(){status.hidden=true;updateLink();});});
+  send.addEventListener("click",function(e){updateLink();if(!valid()){e.preventDefault();e.stopPropagation();}});
+  copy.addEventListener("click",function(){
+    if(!valid())return;
+    var full=MAIL+"\n"+subject()+"\n\n"+text();
+    function done(ok){status.hidden=false;status.classList.toggle("is-ok",ok);status.textContent=ok?T[lang()].copied:T[lang()].copyfail;}
+    function fallback(){var ta=document.createElement("textarea");ta.value=full;ta.setAttribute("readonly","");ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();var ok=false;try{ok=document.execCommand("copy");}catch(e){}document.body.removeChild(ta);done(ok);}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(full).then(function(){done(true);},fallback);}else{fallback();}
+  });
+  if(window.MutationObserver){new MutationObserver(function(){var v=sel.value;fillOptions();sel.value=v;refresh();status.hidden=true;}).observe(root,{attributes:true,attributeFilter:["data-lang"]});}
+})();
+</script>
