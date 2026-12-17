@@ -165,6 +165,16 @@
 .bo-alt a{color:var(--teal)}
 .bo-note{margin-top:34px;max-width:760px}
 .bo-note p{color:var(--muted);font-size:13.5px;margin:0}
+.bo-hp{position:absolute!important;left:-10000px!important;top:auto;width:1px;height:1px;overflow:hidden;opacity:0}
+.bo-form{position:relative}
+button.btn.primary{background:var(--teal);color:#05211f;border-color:transparent}
+button.btn.primary:hover{background:#5ad4cc}
+button.btn.primary[disabled]{opacity:.65;cursor:progress}
+.bo-ok{max-width:760px;margin:0 0 22px;padding:20px 22px;border-radius:12px;border:1px solid rgba(76,195,138,.55);background:rgba(76,195,138,.1);color:#b9f0d2;font-size:16px;line-height:1.55}
+.bo-ok p{margin:0}
+.bo-fallback{margin:16px 0 0;padding:16px 18px;border:1px solid var(--line);border-radius:12px}
+.bo-fallback p{margin:0 0 12px;font-size:14.5px;color:var(--muted)}
+.bo-fallback .bo-actions{margin-top:0}
 @media (max-width:860px){.bo-steps{grid-template-columns:1fr}}
 @media (max-width:600px){.bo-row{grid-template-columns:1fr;gap:0}.bo-form{padding:22px 18px}}
 </style>
@@ -184,6 +194,9 @@
 </section>
 <section class="sec" id="bestellformular">
   <div class="wrap">
+    <div class="bo-ok" id="bo-ok" role="status" aria-live="polite" hidden>
+      <p lang="de" data-l="de">Vielen Dank — deine Bestellung ist eingegangen. Du erhältst die Rechnung in Kürze per E-Mail.</p><p lang="en" data-l="en">Thank you — your order has been received. You will receive the invoice by email shortly.</p>
+    </div>
     <form class="bo-form" id="bo-form" novalidate>
       <div class="bo-f">
         <label for="bo-produkt"><span lang="de" data-l="de">Produkt</span><span lang="en" data-l="en">Product</span></label>
@@ -230,12 +243,23 @@
         <label for="bo-msg"><span lang="de" data-l="de">Bemerkung</span><span lang="en" data-l="en">Note</span> <span class="bo-opt"><span lang="de" data-l="de">(optional)</span><span lang="en" data-l="en">(optional)</span></span></label>
         <textarea id="bo-msg" name="bemerkung"></textarea>
       </div>
+      <div class="bo-hp" aria-hidden="true">
+        <label for="bo-honey">Bitte leer lassen / Leave empty</label>
+        <input id="bo-honey" name="_honey" type="text" tabindex="-1" autocomplete="off">
+      </div>
       <div class="bo-actions">
-        <a class="btn primary" id="bo-send" href="mailto:rolfreber25@mail.grokbot.com"><span lang="de" data-l="de">Bestellung per E-Mail senden</span><span lang="en" data-l="en">Send order by email</span></a>
+        <button type="submit" class="btn primary" id="bo-send"><span id="bo-send-label"><span lang="de" data-l="de">Bestellung absenden</span><span lang="en" data-l="en">Submit order</span></span></button>
         <button type="button" class="btn ghost" id="bo-copy"><span lang="de" data-l="de">Bestelltext kopieren</span><span lang="en" data-l="en">Copy order details</span></button>
       </div>
       <p class="bo-msg" id="bo-status" role="status" aria-live="polite" hidden></p>
-      <p class="bo-alt"><span lang="de" data-l="de">Öffnet sich kein E-Mail-Programm? Kopieren Sie den Bestelltext und senden Sie ihn an</span><span lang="en" data-l="en">No email program opens? Copy the order details and send them to</span> <a href="mailto:rolfreber25@mail.grokbot.com">rolfreber25@mail.grokbot.com</a>.</p>
+      <div class="bo-fallback" id="bo-fallback" hidden>
+        <p><span lang="de" data-l="de">Alternativ können Sie die Bestellung per E-Mail senden oder den Bestelltext kopieren und an</span><span lang="en" data-l="en">Alternatively, you can send the order by email or copy the order details and send them to</span> <a href="mailto:rolfreber25@mail.grokbot.com">rolfreber25@mail.grokbot.com</a> <span lang="de" data-l="de">schicken.</span><span lang="en" data-l="en">.</span></p>
+        <div class="bo-actions">
+          <a class="btn ghost" id="bo-mailto" href="mailto:rolfreber25@mail.grokbot.com"><span lang="de" data-l="de">Bestellung per E-Mail senden</span><span lang="en" data-l="en">Send order by email</span></a>
+          <button type="button" class="btn ghost" id="bo-copy2"><span lang="de" data-l="de">Bestelltext kopieren</span><span lang="en" data-l="en">Copy order details</span></button>
+        </div>
+      </div>
+      <p class="bo-alt"><span lang="de" data-l="de">Die Bestellung wird direkt übermittelt. Ihre Angaben werden nur zur Bearbeitung der Bestellung und für die Rechnung verwendet.</span><span lang="en" data-l="en">Your order is sent directly. Your details are used only to process the order and prepare the invoice.</span></p>
     </form>
     <div class="bo-note">
       <p lang="de" data-l="de">Alle Inhalte dienen der Information und Weiterbildung und sind keine Anlageberatung im Sinne des FIDLEG. Entscheiden tut jeder selbst.</p><p lang="en" data-l="en">All content is for information and education only and is not investment advice. Everyone decides for themselves.</p>
@@ -256,8 +280,8 @@
     {s:"kompakt-leitfaden",n:"08",de:"Kompakt-Leitfaden (PDF)",en:"Compact guide (PDF)",pd:"84 USD einmalig",pe:"84 USD one-time",a:["leitfaden"]}
   ];
   var T={
-    de:{none:"Bitte wählen …",need:"Bitte Produkt, Vor- und Nachname, eine gültige E-Mail-Adresse und die vollständige Rechnungsadresse (Strasse & Hausnummer, PLZ & Ort, Land) angeben.",copied:"Bestelltext kopiert.",copyfail:"Kopieren nicht möglich. Bitte den Text von Hand markieren.",subj:"Bestellung Markt-Radar: ",hello:"Guten Tag",intro:"Ich möchte folgendes Angebot bestellen:",prod:"Produkt",price:"Preis",name:"Vor- und Nachname",mail:"E-Mail",addr:"Rechnungsadresse",street:"Strasse & Hausnummer",city:"PLZ & Ort",country:"Land",tv:"TradingView-Benutzername",tg:"Telegram-Benutzername",note:"Bemerkung",end:"Bitte senden Sie mir die Rechnung per E-Mail. Vielen Dank.",price_l:"Preis: "},
-    en:{none:"Please choose …",need:"Please choose a product and enter your full name, a valid email address and the complete billing address (street & house number, postal code & city, country).",copied:"Order details copied.",copyfail:"Copying is not possible. Please select the text manually.",subj:"Order Markt-Radar: ",hello:"Hello",intro:"I would like to order the following offer:",prod:"Product",price:"Price",name:"Full name",mail:"Email",addr:"Billing address",street:"Street & house number",city:"Postal code & city",country:"Country",tv:"TradingView username",tg:"Telegram username",note:"Note",end:"Please send me the invoice by email. Thank you.",price_l:"Price: "}
+    de:{none:"Bitte wählen …",need:"Bitte Produkt, Vor- und Nachname, eine gültige E-Mail-Adresse und die vollständige Rechnungsadresse (Strasse & Hausnummer, PLZ & Ort, Land) angeben.",copied:"Bestelltext kopiert.",copyfail:"Kopieren nicht möglich. Bitte den Text von Hand markieren.",subj:"Bestellung Markt-Radar: ",sending:"Wird gesendet …",send:"Bestellung absenden",fail:"Die Bestellung konnte gerade nicht direkt gesendet werden. Bitte versuchen Sie es in ein paar Minuten erneut oder nutzen Sie die Alternative unten.",hello:"Guten Tag",intro:"Ich möchte folgendes Angebot bestellen:",prod:"Produkt",price:"Preis",name:"Vor- und Nachname",mail:"E-Mail",addr:"Rechnungsadresse",street:"Strasse & Hausnummer",city:"PLZ & Ort",country:"Land",tv:"TradingView-Benutzername",tg:"Telegram-Benutzername",note:"Bemerkung",end:"Bitte senden Sie mir die Rechnung per E-Mail. Vielen Dank.",price_l:"Preis: "},
+    en:{none:"Please choose …",need:"Please choose a product and enter your full name, a valid email address and the complete billing address (street & house number, postal code & city, country).",copied:"Order details copied.",copyfail:"Copying is not possible. Please select the text manually.",subj:"Order Markt-Radar: ",sending:"Sending …",send:"Submit order",fail:"Your order could not be sent directly right now. Please try again in a few minutes or use the alternative below.",hello:"Hello",intro:"I would like to order the following offer:",prod:"Product",price:"Price",name:"Full name",mail:"Email",addr:"Billing address",street:"Street & house number",city:"Postal code & city",country:"Country",tv:"TradingView username",tg:"Telegram username",note:"Note",end:"Please send me the invoice by email. Thank you.",price_l:"Price: "}
   };
   var root=document.documentElement;
   function lang(){return root.getAttribute("data-lang")==="en"?"en":"de";}
@@ -266,7 +290,10 @@
       street=document.getElementById("bo-street"),city=document.getElementById("bo-city"),country=document.getElementById("bo-country"),
       tv=document.getElementById("bo-tv"),tg=document.getElementById("bo-tg"),note=document.getElementById("bo-msg"),
       tvw=document.getElementById("bo-tv-wrap"),tgw=document.getElementById("bo-tg-wrap"),
-      send=document.getElementById("bo-send"),copy=document.getElementById("bo-copy"),status=document.getElementById("bo-status");
+      send=document.getElementById("bo-send"),copy=document.getElementById("bo-copy"),status=document.getElementById("bo-status"),
+      form=document.getElementById("bo-form"),honey=document.getElementById("bo-honey"),okBox=document.getElementById("bo-ok"),
+      fallback=document.getElementById("bo-fallback"),mailto=document.getElementById("bo-mailto"),copy2=document.getElementById("bo-copy2"),sendLabel=document.getElementById("bo-send-label"),
+      ENDPOINT="https://formsubmit.co/ajax/"+MAIL,busy=false,state="";
   if(!sel)return;
   function cur(){for(var i=0;i<P.length;i++){if(P[i].s===sel.value)return P[i];}return null;}
   function fillOptions(){
@@ -297,12 +324,12 @@
     return lines.join("\n");
   }
   function subject(){var l=lang(),p=cur();return T[l].subj+(p?p[l]:"");}
-  function updateLink(){send.href="mailto:"+MAIL+"?subject="+encodeURIComponent(subject())+"&body="+encodeURIComponent(text());}
+  function updateLink(){mailto.href="mailto:"+MAIL+"?subject="+encodeURIComponent(subject())+"&body="+encodeURIComponent(text());}
   function valid(){
     var ok=!!cur()&&name.value.trim()!==""&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())&&street.value.trim()!==""&&city.value.trim()!==""&&country.value.trim()!=="";
     [name,street,city,country].forEach(function(f){f.setAttribute("aria-invalid",f.value.trim()===""&&!ok?"true":"false");});
     email.setAttribute("aria-invalid",/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())||ok?"false":"true");
-    if(!ok){status.hidden=false;status.classList.remove("is-ok");status.textContent=T[lang()].need;}
+    if(!ok){state="need";showState();}
     return ok;
   }
   function preselect(){
@@ -313,17 +340,66 @@
     for(var i=0;i<P.length;i++){if(P[i].s===q||P[i].a.indexOf(q)>=0||P[i].n===q){sel.value=P[i].s;return;}}
   }
   fillOptions();preselect();refresh();
-  sel.addEventListener("change",function(){status.hidden=true;refresh();});
-  [name,email,street,city,country,tv,tg,note].forEach(function(f){f.addEventListener("input",function(){status.hidden=true;updateLink();});});
-  send.addEventListener("click",function(e){updateLink();if(!valid()){e.preventDefault();e.stopPropagation();}});
-  copy.addEventListener("click",function(){
+  sel.addEventListener("change",function(){if(state!=="fail"){state="";showState();}refresh();});
+  [name,email,street,city,country,tv,tg,note].forEach(function(f){f.addEventListener("input",function(){if(state!=="fail"){state="";showState();}updateLink();});});
+  function showState(){
+    var l=lang();
+    if(state==="need"||state==="copied"||state==="copyfail"||state==="fail"){status.hidden=false;status.classList.toggle("is-ok",state==="copied");status.textContent=T[l][state];}
+    else{status.hidden=true;status.textContent="";}
+    fallback.hidden=state!=="fail";
+    sendLabel.innerHTML=busy?'<span lang="de" data-l="de">'+T.de.sending+'</span><span lang="en" data-l="en">'+T.en.sending+'</span>':'<span lang="de" data-l="de">'+T.de.send+'</span><span lang="en" data-l="en">'+T.en.send+'</span>';
+  }
+  function payload(){
+    var l=lang(),p=cur();
+    return {
+      _subject:subject(),_template:"table",_captcha:"false",_replyto:email.value.trim(),_honey:honey.value,
+      "Produkt":p?p.n+" · "+p[l]:"",
+      "Preis":p?(l==="en"?p.pe:p.pd):"",
+      "Vor- und Nachname":name.value.trim(),
+      "E-Mail":email.value.trim(),
+      "Strasse & Hausnummer":street.value.trim(),
+      "PLZ & Ort":city.value.trim(),
+      "Land":country.value.trim(),
+      "TradingView":tv.value.trim()||"–",
+      "Telegram":tg.value.trim()||"–",
+      "Bemerkung":note.value.trim()||"–",
+      "Sprache":l.toUpperCase()
+    };
+  }
+  function resetFields(){
+    [name,email,street,city,country,tv,tg,note].forEach(function(f){f.value="";f.removeAttribute("aria-invalid");});
+    honey.value="";
+    updateLink();
+  }
+  form.addEventListener("submit",function(e){
+    e.preventDefault();
+    if(busy)return;
+    updateLink();
+    if(!valid())return;
+    busy=true;send.disabled=true;state="";showState();okBox.hidden=true;
+    var ctrl=window.AbortController?new AbortController():null,timer=ctrl?setTimeout(function(){ctrl.abort();},20000):null;
+    fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(payload()),signal:ctrl?ctrl.signal:undefined})
+      .then(function(res){return res.json().catch(function(){return {};}).then(function(j){return {ok:res.ok,j:j||{}};});})
+      .then(function(r){
+        var good=r.ok&&(r.j.success==="true"||r.j.success===true);
+        busy=false;send.disabled=false;if(timer)clearTimeout(timer);
+        if(good){state="";showState();resetFields();okBox.hidden=false;try{okBox.scrollIntoView({behavior:"smooth",block:"center"});}catch(x){}}
+        else{state="fail";showState();updateLink();}
+      },function(){
+        busy=false;send.disabled=false;if(timer)clearTimeout(timer);
+        state="fail";showState();updateLink();
+      });
+  });
+  function copyOrder(){
     if(!valid())return;
     var full=MAIL+"\n"+subject()+"\n\n"+text();
-    function done(ok){status.hidden=false;status.classList.toggle("is-ok",ok);status.textContent=ok?T[lang()].copied:T[lang()].copyfail;}
+    function done(ok){state=ok?"copied":"copyfail";showState();}
     function fallback(){var ta=document.createElement("textarea");ta.value=full;ta.setAttribute("readonly","");ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();var ok=false;try{ok=document.execCommand("copy");}catch(e){}document.body.removeChild(ta);done(ok);}
     if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(full).then(function(){done(true);},fallback);}else{fallback();}
-  });
-  if(window.MutationObserver){new MutationObserver(function(){var v=sel.value;fillOptions();sel.value=v;refresh();status.hidden=true;}).observe(root,{attributes:true,attributeFilter:["data-lang"]});}
+  }
+  copy.addEventListener("click",copyOrder);
+  copy2.addEventListener("click",copyOrder);
+  if(window.MutationObserver){new MutationObserver(function(){var v=sel.value;fillOptions();sel.value=v;refresh();if(state!=="fail")state="";showState();}).observe(root,{attributes:true,attributeFilter:["data-lang"]});}
 })();
 </script>
 </main>
