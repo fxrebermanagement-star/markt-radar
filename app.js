@@ -122,7 +122,7 @@
 
 /* Anfrage dialog: mailto still fires; a dialog offers copy / Gmail / Outlook as fallback */
 (function(){
-  var ADDR="rolfreber25@mail.grokbot.com";
+  var ADDR="info@rolfreber.com";
   var T={
     de:{title:"Anfrage senden",hint:"Falls sich keine Mail-App öffnet, kannst du die Anfrage hier mit Gmail oder Outlook senden oder die Angaben kopieren.",addr:"Adresse",subj:"Betreff",copyA:"Adresse kopieren",copyS:"Betreff kopieren",ok:"Kopiert",mail:"Mail-App öffnen",gmail:"In Gmail öffnen",outlook:"In Outlook öffnen",close:"Schliessen"},
     en:{title:"Send an enquiry",hint:"If no mail app opens, you can send the enquiry here with Gmail or Outlook, or copy the details.",addr:"Address",subj:"Subject",copyA:"Copy address",copyS:"Copy subject",ok:"Copied",mail:"Open mail app",gmail:"Open in Gmail",outlook:"Open in Outlook",close:"Close"}

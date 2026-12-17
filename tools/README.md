@@ -10,7 +10,7 @@ python3 tools/build_pages.py
 - `tools/src/pages/<seite>.html` enthält nur den Inhalt der jeweiligen Seite.
 - Titel, Beschreibung und Vorschaubild jeder Seite stehen oben in `tools/build_pages.py`.
 - Das Skript setzt auch die Cache-Hashes für `styles.css` und `app.js`. Danach die erzeugten HTML-Dateien committen.
-- `404.html` verwendet absolute Pfade (`/markt-radar/...`), damit sie aus jeder Tiefe funktioniert.
+- `404.html` verwendet absolute Pfade (`/...`), damit sie aus jeder Tiefe funktioniert.
 
 ## Vorschaubilder neu erzeugen
 ```

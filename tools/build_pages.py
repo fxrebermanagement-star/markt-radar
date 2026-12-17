@@ -11,7 +11,7 @@ Cache-Hashes für styles.css und app.js werden automatisch gesetzt.
 import os,re,hashlib,html
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC=os.path.join(ROOT,'tools','src')
-BASE='https://fxrebermanagement-star.github.io/markt-radar/'
+BASE='https://rolfreber.com/'
 def rd(p): return open(os.path.join(SRC,p),encoding='utf-8').read()
 HEAD,TOP,TAIL=rd('head.html'),rd('top.html'),rd('tail.html')
 IDX_DESC='Rolf Reber · Markt-Radar: Tägliche Maps auf X, Newsletter, Strategie-Check und Portfolio-Analyse, Session Windows (Free Tool) und der Indikator Markt-Radar RR25. Kontext statt Signale.'
@@ -61,7 +61,7 @@ def mark_current(t,key,file):
     return t
 def absolute(t):
     # for 404.html: it is served from any depth, so use absolute site paths
-    return re.sub(r'(href|src)="(?!https?:|mailto:|#|/|data:)([^"]*)"',lambda m:'%s="/markt-radar/%s"'%(m.group(1),m.group(2)),t)
+    return re.sub(r'(href|src)="(?!https?:|mailto:|#|/|data:)([^"]*)"',lambda m:'%s="/%s"'%(m.group(1),m.group(2)),t)
 def read_hash(p):
     return hashlib.sha1(open(os.path.join(ROOT,p),'rb').read()).hexdigest()[:10]
 CSSV,JSV=read_hash('styles.css'),read_hash('app.js')

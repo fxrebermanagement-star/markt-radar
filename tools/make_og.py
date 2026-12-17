@@ -25,7 +25,7 @@ h1 i{font-style:normal;color:#3cc6bd}
 .url{position:absolute;left:72px;bottom:34px;font:500 17px/1 JB,monospace;letter-spacing:.12em;color:#56647a}
 </style></head><body><div class="photo"></div><div class="fade"></div><div class="glow"></div>
 <div class="txt"><div class="brand"><img src="assets/mark.png" alt=""><span>Rolf Reber · Markt-Radar</span></div><h1>__T__</h1><div class="sub">__S__</div></div>
-<div class="url">fxrebermanagement-star.github.io/markt-radar</div><div class="bar"></div></body></html>"""
+<div class="url">rolfreber.com</div><div class="bar"></div></body></html>"""
 H=functools.partial(http.server.SimpleHTTPRequestHandler,directory=W)
 s=http.server.ThreadingHTTPServer(("127.0.0.1",0),H); port=s.server_address[1]
 threading.Thread(target=s.serve_forever,daemon=True).start()

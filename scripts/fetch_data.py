@@ -4,7 +4,7 @@
 # CBBTCUSD (Coinbase, citation required), VIXCLS (Cboe, citation required), DGS2, DGS10, DFEDTARU, DFEDTARL, ECBDFR;
 # Bank of England (IUDBEDR); SNB data portal (snboffzisa, LZ); Deutsche Bundesbank (BBSIS yields).
 import csv, io, json, math, os, sys, zipfile, datetime, statistics, urllib.request
-UA = {"User-Agent": "markt-radar-data/1.0 (+https://fxrebermanagement-star.github.io/markt-radar/)"}
+UA = {"User-Agent": "markt-radar-data/1.0 (+https://rolfreber.com/)"}
 def get(url, tries=3):
     for i in range(tries):
         try:
