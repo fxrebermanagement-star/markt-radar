@@ -293,7 +293,7 @@ button.btn.primary[disabled]{opacity:.65;cursor:progress}
       send=document.getElementById("bo-send"),copy=document.getElementById("bo-copy"),status=document.getElementById("bo-status"),
       form=document.getElementById("bo-form"),honey=document.getElementById("bo-honey"),okBox=document.getElementById("bo-ok"),
       fallback=document.getElementById("bo-fallback"),mailto=document.getElementById("bo-mailto"),copy2=document.getElementById("bo-copy2"),sendLabel=document.getElementById("bo-send-label"),
-      ENDPOINT="https://formsubmit.co/ajax/"+MAIL,busy=false,state="";
+      ENDPOINT="https://api.web3forms.com/submit",busy=false,state="";
   if(!sel)return;
   function cur(){for(var i=0;i<P.length;i++){if(P[i].s===sel.value)return P[i];}return null;}
   function fillOptions(){
@@ -352,7 +352,10 @@ button.btn.primary[disabled]{opacity:.65;cursor:progress}
   function payload(){
     var l=lang(),p=cur();
     return {
-      _subject:subject(),_template:"table",_captcha:"false",_replyto:email.value.trim(),_honey:honey.value,
+      access_key:"6766bf9b-1eaa-437d-b9ac-7abf94287bca",from_name:"Rolf Reber · Markt-Radar",subject:subject(),
+      replyto:email.value.trim(),botcheck:honey.value.trim()!=="",
+      name:name.value.trim(),email:email.value.trim(),
+      message:text(),
       "Produkt":p?p.n+" · "+p[l]:"",
       "Preis":p?(l==="en"?p.pe:p.pd):"",
       "Vor- und Nachname":name.value.trim(),
@@ -376,12 +379,13 @@ button.btn.primary[disabled]{opacity:.65;cursor:progress}
     if(busy)return;
     updateLink();
     if(!valid())return;
+    if(honey.value.trim()!=="")return;
     busy=true;send.disabled=true;state="";showState();okBox.hidden=true;
     var ctrl=window.AbortController?new AbortController():null,timer=ctrl?setTimeout(function(){ctrl.abort();},20000):null;
     fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(payload()),signal:ctrl?ctrl.signal:undefined})
       .then(function(res){return res.json().catch(function(){return {};}).then(function(j){return {ok:res.ok,j:j||{}};});})
       .then(function(r){
-        var good=r.ok&&(r.j.success==="true"||r.j.success===true);
+        var good=r.ok&&r.j.success===true;
         busy=false;send.disabled=false;if(timer)clearTimeout(timer);
         if(good){state="";showState();resetFields();okBox.hidden=false;try{okBox.scrollIntoView({behavior:"smooth",block:"center"});}catch(x){}}
         else{state="fail";showState();updateLink();}

@@ -73,7 +73,7 @@ button.btn.primary[disabled]{opacity:.65;cursor:progress}
 <script>
 (function(){
   var MAIL="info@rolfreber.com";
-  var ENDPOINT="https://formsubmit.co/ajax/"+MAIL;
+  var ENDPOINT="https://api.web3forms.com/submit";
   var T={
     de:{send:"Nachricht senden",sending:"Wird gesendet …",need:"Bitte eine gültige E-Mail-Adresse und eine Nachricht eingeben.",fail:"Die Nachricht konnte gerade nicht gesendet werden. Bitte versuchen Sie es in ein paar Minuten erneut oder schreiben Sie direkt an "+MAIL+"."},
     en:{send:"Send message",sending:"Sending …",need:"Please enter a valid email address and a message.",fail:"Your message could not be sent right now. Please try again in a few minutes or write directly to "+MAIL+"."}
@@ -106,11 +106,13 @@ button.btn.primary[disabled]{opacity:.65;cursor:progress}
     okBox.hidden=true;
     if(!valid()){state="need";showState();(email.getAttribute("aria-invalid")?email:msg).focus();return;}
     var l=lang();
+    if(honey.value.trim()!==""){busy=true;send.disabled=true;state="";showState();return;}
     var payload={
-      _subject:"Markt-Radar · Kontaktanfrage",_template:"table",_captcha:"false",_replyto:email.value.trim(),_honey:honey.value,
-      "Name":name.value.trim()||"–",
-      "E-Mail":email.value.trim(),
-      "Nachricht":msg.value.trim(),
+      access_key:"6766bf9b-1eaa-437d-b9ac-7abf94287bca",from_name:"Rolf Reber · Markt-Radar",subject:"Markt-Radar · Kontaktanfrage",
+      replyto:email.value.trim(),botcheck:false,
+      name:name.value.trim()||"–",
+      email:email.value.trim(),
+      message:msg.value.trim(),
       "Sprache":l.toUpperCase()
     };
     busy=true;send.disabled=true;state="";showState();
@@ -118,7 +120,7 @@ button.btn.primary[disabled]{opacity:.65;cursor:progress}
     fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(payload),signal:ctrl?ctrl.signal:undefined})
       .then(function(res){return res.json().catch(function(){return {};}).then(function(j){return {ok:res.ok,j:j||{}};});})
       .then(function(r){
-        var good=r.ok&&(r.j.success==="true"||r.j.success===true);
+        var good=r.ok&&r.j.success===true;
         busy=false;send.disabled=false;if(timer)clearTimeout(timer);
         if(good){state="";showState();name.value="";email.value="";msg.value="";honey.value="";okBox.hidden=false;try{okBox.scrollIntoView({behavior:"smooth",block:"center"});}catch(x){}}
         else{state="fail";showState();}
