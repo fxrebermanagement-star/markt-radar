@@ -16,10 +16,16 @@ jobs:
         run: |
           set -euo pipefail
           shopt -s nullglob
+          for first in pdf/*.pdf.part00.b64; do
+            base="${first%.part00.b64}"
+            cat "$base".part*.b64 > "$base.b64"
+            git rm -q "$base".part*.b64
+          done
           for f in pdf/*.pdf.b64; do
             out="${f%.b64}"
             tr -d '\n\r ' < "$f" | base64 -d > "$out"
-            git rm -q "$f"
+            git rm -q --ignore-unmatch "$f" || true
+            rm -f "$f"
             git add "$out"
             test "$(head -c 5 "$out")" = "%PDF-"
             echo "$out $(stat -c %s "$out")"
