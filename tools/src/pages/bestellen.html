@@ -50,12 +50,26 @@
       </div>
       <div class="bo-row">
         <div class="bo-f">
-          <label for="bo-name"><span lang="de" data-l="de">Name</span><span lang="en" data-l="en">Name</span></label>
+          <label for="bo-name"><span lang="de" data-l="de">Vor- und Nachname</span><span lang="en" data-l="en">Full name</span></label>
           <input id="bo-name" name="name" type="text" autocomplete="name" required>
         </div>
         <div class="bo-f">
           <label for="bo-email"><span lang="de" data-l="de">E-Mail</span><span lang="en" data-l="en">Email</span></label>
           <input id="bo-email" name="email" type="email" autocomplete="email" required>
+        </div>
+      </div>
+      <div class="bo-f">
+        <label for="bo-street"><span lang="de" data-l="de">Strasse &amp; Hausnummer</span><span lang="en" data-l="en">Street &amp; house number</span></label>
+        <input id="bo-street" name="strasse" type="text" autocomplete="street-address" required>
+      </div>
+      <div class="bo-row">
+        <div class="bo-f">
+          <label for="bo-city"><span lang="de" data-l="de">PLZ &amp; Ort</span><span lang="en" data-l="en">Postal code &amp; city</span></label>
+          <input id="bo-city" name="plz-ort" type="text" autocomplete="postal-code" required>
+        </div>
+        <div class="bo-f">
+          <label for="bo-country"><span lang="de" data-l="de">Land</span><span lang="en" data-l="en">Country</span></label>
+          <input id="bo-country" name="land" type="text" autocomplete="country-name" placeholder="Schweiz" required>
         </div>
       </div>
       <div class="bo-row">
@@ -100,13 +114,14 @@
     {s:"kompakt-leitfaden",n:"08",de:"Kompakt-Leitfaden (PDF)",en:"Compact guide (PDF)",pd:"84 USD einmalig",pe:"84 USD one-time",a:["leitfaden"]}
   ];
   var T={
-    de:{none:"Bitte wählen …",need:"Bitte Produkt, Name und eine gültige E-Mail-Adresse angeben.",copied:"Bestelltext kopiert.",copyfail:"Kopieren nicht möglich. Bitte den Text von Hand markieren.",subj:"Bestellung Markt-Radar: ",hello:"Guten Tag",intro:"Ich möchte folgendes Angebot bestellen:",prod:"Produkt",price:"Preis",name:"Name",mail:"E-Mail",tv:"TradingView-Benutzername",tg:"Telegram-Benutzername",note:"Bemerkung",end:"Bitte senden Sie mir die Rechnung per E-Mail. Vielen Dank.",price_l:"Preis: "},
-    en:{none:"Please choose …",need:"Please choose a product and enter your name and a valid email address.",copied:"Order details copied.",copyfail:"Copying is not possible. Please select the text manually.",subj:"Order Markt-Radar: ",hello:"Hello",intro:"I would like to order the following offer:",prod:"Product",price:"Price",name:"Name",mail:"Email",tv:"TradingView username",tg:"Telegram username",note:"Note",end:"Please send me the invoice by email. Thank you.",price_l:"Price: "}
+    de:{none:"Bitte wählen …",need:"Bitte Produkt, Vor- und Nachname, eine gültige E-Mail-Adresse und die vollständige Rechnungsadresse (Strasse & Hausnummer, PLZ & Ort, Land) angeben.",copied:"Bestelltext kopiert.",copyfail:"Kopieren nicht möglich. Bitte den Text von Hand markieren.",subj:"Bestellung Markt-Radar: ",hello:"Guten Tag",intro:"Ich möchte folgendes Angebot bestellen:",prod:"Produkt",price:"Preis",name:"Vor- und Nachname",mail:"E-Mail",addr:"Rechnungsadresse",street:"Strasse & Hausnummer",city:"PLZ & Ort",country:"Land",tv:"TradingView-Benutzername",tg:"Telegram-Benutzername",note:"Bemerkung",end:"Bitte senden Sie mir die Rechnung per E-Mail. Vielen Dank.",price_l:"Preis: "},
+    en:{none:"Please choose …",need:"Please choose a product and enter your full name, a valid email address and the complete billing address (street & house number, postal code & city, country).",copied:"Order details copied.",copyfail:"Copying is not possible. Please select the text manually.",subj:"Order Markt-Radar: ",hello:"Hello",intro:"I would like to order the following offer:",prod:"Product",price:"Price",name:"Full name",mail:"Email",addr:"Billing address",street:"Street & house number",city:"Postal code & city",country:"Country",tv:"TradingView username",tg:"Telegram username",note:"Note",end:"Please send me the invoice by email. Thank you.",price_l:"Price: "}
   };
   var root=document.documentElement;
   function lang(){return root.getAttribute("data-lang")==="en"?"en":"de";}
   var sel=document.getElementById("bo-produkt"),price=document.getElementById("bo-price"),
       name=document.getElementById("bo-name"),email=document.getElementById("bo-email"),
+      street=document.getElementById("bo-street"),city=document.getElementById("bo-city"),country=document.getElementById("bo-country"),
       tv=document.getElementById("bo-tv"),tg=document.getElementById("bo-tg"),note=document.getElementById("bo-msg"),
       tvw=document.getElementById("bo-tv-wrap"),tgw=document.getElementById("bo-tg-wrap"),
       send=document.getElementById("bo-send"),copy=document.getElementById("bo-copy"),status=document.getElementById("bo-status");
@@ -122,6 +137,7 @@
   function refresh(){
     var l=lang(),p=cur();
     price.textContent=p?T[l].price_l+(l==="en"?p.pe:p.pd):"";
+    country.placeholder=l==="en"?"Switzerland":"Schweiz";
     tvw.classList.toggle("is-rel",!!(p&&p.tv));
     tgw.classList.toggle("is-rel",!!(p&&p.tg));
     updateLink();
@@ -131,6 +147,7 @@
     lines.push(t.hello,"",t.intro,"",t.prod+": "+(p?p.n+" · "+p[l]:"–"));
     if(p)lines.push(t.price+": "+(l==="en"?p.pe:p.pd));
     lines.push(t.name+": "+name.value.trim(),t.mail+": "+email.value.trim());
+    lines.push("",t.addr+":",t.street+": "+street.value.trim(),t.city+": "+city.value.trim(),t.country+": "+country.value.trim());
     if(tv.value.trim())lines.push(t.tv+": "+tv.value.trim());
     if(tg.value.trim())lines.push(t.tg+": "+tg.value.trim());
     if(note.value.trim())lines.push("",t.note+":",note.value.trim());
@@ -140,7 +157,9 @@
   function subject(){var l=lang(),p=cur();return T[l].subj+(p?p[l]:"");}
   function updateLink(){send.href="mailto:"+MAIL+"?subject="+encodeURIComponent(subject())+"&body="+encodeURIComponent(text());}
   function valid(){
-    var ok=!!cur()&&name.value.trim()!==""&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim());
+    var ok=!!cur()&&name.value.trim()!==""&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())&&street.value.trim()!==""&&city.value.trim()!==""&&country.value.trim()!=="";
+    [name,street,city,country].forEach(function(f){f.setAttribute("aria-invalid",f.value.trim()===""&&!ok?"true":"false");});
+    email.setAttribute("aria-invalid",/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())||ok?"false":"true");
     if(!ok){status.hidden=false;status.classList.remove("is-ok");status.textContent=T[lang()].need;}
     return ok;
   }
@@ -153,7 +172,7 @@
   }
   fillOptions();preselect();refresh();
   sel.addEventListener("change",function(){status.hidden=true;refresh();});
-  [name,email,tv,tg,note].forEach(function(f){f.addEventListener("input",function(){status.hidden=true;updateLink();});});
+  [name,email,street,city,country,tv,tg,note].forEach(function(f){f.addEventListener("input",function(){status.hidden=true;updateLink();});});
   send.addEventListener("click",function(e){updateLink();if(!valid()){e.preventDefault();e.stopPropagation();}});
   copy.addEventListener("click",function(){
     if(!valid())return;
