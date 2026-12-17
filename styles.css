@@ -842,3 +842,6 @@ figcaption{margin-top:12px;font-size:13px;line-height:1.55;color:var(--soft);tex
 @media (max-width:900px){.ch-picker{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:760px){.mk-grp{margin-bottom:44px}.ch-chart{height:520px}}
 @media (max-width:420px){.ch-picker{grid-template-columns:1fr;gap:16px}}
+
+/* Wirtschaftstermine als eigener Tab unter Daten: kein Abstand nach oben wie zuvor unter den Tages-Maps */
+.dt-panel .tv-cal{margin-top:0}
