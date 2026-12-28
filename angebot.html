@@ -82,6 +82,7 @@
           <a href="angebot.html#kompakt-leitfaden"><span lang="de" data-l="de">Kompakt-Leitfaden (PDF)</span><span lang="en" data-l="en">Compact guide (PDF)</span></a>
           <p class="dd-grp"><span lang="de" data-l="de">Indikatoren</span><span lang="en" data-l="en">Indicators</span></p>
           <a href="free-tool.html">Session Windows · Free Tool</a>
+          <a href="free-tool.html#daily-weekly-anchors">Daily &amp; Weekly Anchors · Free Tool</a>
           <a href="rr25.html">Markt-Radar RR25</a>
         </div>
       </div>
@@ -122,6 +123,7 @@
           <a href="angebot.html#kompakt-leitfaden"><span lang="de" data-l="de">Kompakt-Leitfaden (PDF)</span><span lang="en" data-l="en">Compact guide (PDF)</span></a>
           <p class="dd-grp"><span lang="de" data-l="de">Indikatoren</span><span lang="en" data-l="en">Indicators</span></p>
           <a href="free-tool.html">Session Windows · Free Tool</a>
+          <a href="free-tool.html#daily-weekly-anchors">Daily &amp; Weekly Anchors · Free Tool</a>
           <a href="rr25.html">Markt-Radar RR25</a>
   </div>
   <div class="mnav-panel" id="mdd-daten" hidden>
@@ -214,6 +216,10 @@
           <div class="wr-ok" id="wr-offer-ok" role="status" aria-live="polite" hidden>
             <p lang="de" data-l="de">Danke — deine Anmeldung für das Gratis Wochen-Radar ist eingegangen.</p><p lang="en" data-l="en">Thank you — your signup for the free Weekly Radar has been received.</p>
           </div>
+          <noscript>
+            <p class="wr-note"><span lang="de" data-l="de">Ohne JavaScript kannst du dich per E-Mail anmelden: <a href="mailto:markt-radar@rolfreber.com?subject=Anmeldung%20Gratis%20Wochen-Radar&amp;body=Hallo%2C%0A%0Aich%20m%C3%B6chte%20das%20kostenlose%20Wochen-Radar%20auf%20Deutsch%20abonnieren.%0A%0ADanke">Anmeldung Gratis Wochen-Radar senden</a>. Deine Angaben werden nur für den Versand des Wochen-Radars verwendet. Mehr im <a href="datenschutz.html#wochen-radar-anmeldung">Datenschutz</a>.</span><span lang="en" data-l="en">Without JavaScript, you can subscribe by email: <a href="mailto:markt-radar@rolfreber.com?subject=Subscribe%20to%20Free%20Weekly%20Radar&amp;body=Hello%2C%0A%0AI%20would%20like%20to%20subscribe%20to%20the%20free%20Weekly%20Radar%20in%20English.%0A%0AThank%20you">Send Free Weekly Radar signup</a>. Your details are used only to send the Weekly Radar. See the <a href="datenschutz.html#wochen-radar-anmeldung">privacy section</a>.</span></p>
+            <style>#wr-offer-form{display:none}</style>
+          </noscript>
           <form class="wr-form" id="wr-offer-form" novalidate>
             <input type="hidden" name="access_key" value="6766bf9b-1eaa-437d-b9ac-7abf94287bca">
             <input type="hidden" name="subject" value="Gratis Wochen-Radar Anmeldung · rolfreber.com">
@@ -235,7 +241,7 @@
               <label><input type="radio" name="sprache" value="en"> English</label>
             </fieldset>
             <p class="wr-note" lang="de" data-l="de">Jeden Freitagabend — 2 Minuten Markt-Kontext, kein Spam, jederzeit abmeldbar.</p><p class="wr-note" lang="en" data-l="en">Every Friday evening — 2 minutes of market context, no spam, unsubscribe anytime.</p>
-            <p class="wr-note wr-priv"><span lang="de" data-l="de">Deine Angaben werden nur für den Versand des Wochen-Radars verwendet. Mehr im</span><span lang="en" data-l="en">Your details are used only to send the Weekly Radar. See the</span> <a href="datenschutz.html"><span lang="de" data-l="de">Datenschutz</span><span lang="en" data-l="en">privacy section</span></a>.</p>
+            <p class="wr-note wr-priv"><span lang="de" data-l="de">Deine Angaben werden nur für den Versand des Wochen-Radars verwendet. Mehr im</span><span lang="en" data-l="en">Your details are used only to send the Weekly Radar. See the</span> <a href="datenschutz.html#wochen-radar-anmeldung"><span lang="de" data-l="de">Datenschutz</span><span lang="en" data-l="en">privacy section</span></a>.</p>
             <p class="wr-msg" id="wr-offer-status" role="status" aria-live="polite" hidden></p>
           </form>
         </div>
@@ -253,8 +259,8 @@
   var root=document.documentElement;
   function lg(){return root.getAttribute("data-lang")==="en"?"en":"de";}
   var T={
-    de:{need:"Bitte eine gültige E-Mail-Adresse angeben.",sending:"Wird gesendet …",fail:"Die Anmeldung konnte gerade nicht gesendet werden. Bitte versuche es in ein paar Minuten erneut oder schreib an info@rolfreber.com."},
-    en:{need:"Please enter a valid email address.",sending:"Sending …",fail:"Your signup could not be sent right now. Please try again in a few minutes or write to info@rolfreber.com."}
+    de:{need:"Bitte eine gültige E-Mail-Adresse angeben.",sending:"Wird gesendet …",fail:'Die Anmeldung konnte gerade nicht gesendet werden. Bitte versuche es in ein paar Minuten erneut oder <a href="mailto:markt-radar@rolfreber.com?subject=Anmeldung%20Gratis%20Wochen-Radar&amp;body=Hallo%2C%0A%0Aich%20m%C3%B6chte%20das%20kostenlose%20Wochen-Radar%20auf%20Deutsch%20abonnieren.%0A%0ADanke">melde dich per E-Mail an</a>.'},
+    en:{need:"Please enter a valid email address.",sending:"Sending …",fail:'Your signup could not be sent right now. Please try again in a few minutes or <a href="mailto:markt-radar@rolfreber.com?subject=Subscribe%20to%20Free%20Weekly%20Radar&amp;body=Hello%2C%0A%0AI%20would%20like%20to%20subscribe%20to%20the%20free%20Weekly%20Radar%20in%20English.%0A%0AThank%20you">subscribe by email</a>.'}
   };
   var SEND={de:'<span lang="de" data-l="de">Kostenlos anmelden</span><span lang="en" data-l="en">Subscribe free</span>'};
   var ENDPOINT="https://api.web3forms.com/submit";
@@ -330,6 +336,7 @@
           <li><a href="maps.html"><span lang="de" data-l="de">Tages-Maps</span><span lang="en" data-l="en">Daily maps</span></a></li>
           <li><a href="angebot.html"><span lang="de" data-l="de">Angebot</span><span lang="en" data-l="en">Offer</span></a></li>
           <li><a href="free-tool.html">Session Windows · Free Tool</a></li>
+          <li><a href="free-tool.html#daily-weekly-anchors">Daily &amp; Weekly Anchors · Free Tool</a></li>
           <li><a href="rr25.html">Markt-Radar RR25</a></li>
         </ul>
       </nav>
